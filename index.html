@@ -52,6 +52,15 @@ small{color:#777}
 <button class="full" onclick="register()">Create Account</button>
 <p><a href="#" onclick="showLogin()">Back to Login</a></p>
 </div>
+<div class="card">
+  <h3>📦 My Orders</h3>
+  <button class="full" onclick="loadMyOrders()">
+    Refresh My Orders
+  </button>
+  <div id="myOrdersList">
+    <p>Press Refresh My Orders to view your orders.</p>
+  </div>
+</div>
 </section>
 
 <section id="home" class="hidden">
@@ -114,6 +123,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebas
   getDocs,
   updateDoc,
   doc,
+  query,
+  where,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
