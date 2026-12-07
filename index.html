@@ -83,6 +83,23 @@ small{color:#777}
 <button class="full" onclick="confirmOrder()">Confirm Order</button>
 </div>
 </section>
+<section id="adminDashboard" class="hidden">
+  <div class="card">
+    <h2>🌿 Cafeteria Dashboard</h2>
+    <p>Manage student orders</p>
+
+    <button class="full" onclick="loadOrders()">
+      Refresh Orders
+    </button>
+  </div>
+
+  <div class="card">
+    <h3>All Orders</h3>
+    <div id="ordersList">
+      <p>Press Refresh Orders to view orders.</p>
+    </div>
+  </div>
+</section>
 </main>
 
 <script type="module">
@@ -91,6 +108,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebas
   getFirestore,
   collection,
   addDoc,
+  getDocs,
+  updateDoc,
+  doc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
@@ -107,6 +127,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const ADMIN_UID = "YCSQXb5i7RTjnwGCXAoaX1h5lv62";
 
 window.showRegister=()=>{authSection(false);document.getElementById('register').classList.remove('hidden')};
 window.showLogin=()=>{authSection(true);document.getElementById('register').classList.add('hidden')};
@@ -122,10 +143,20 @@ try{await signInWithEmailAndPassword(auth,document.getElementById('email').value
 catch(e){alert(e.message)}
 };
 window.logout=()=>signOut(auth);
-onAuthStateChanged(auth,user=>{
-document.getElementById('auth').classList.toggle('hidden',!!user);
-document.getElementById('register').classList.add('hidden');
-document.getElementById('home').classList.toggle('hidden',!user);
+onAuthStateChanged(auth, user => {
+  const isAdmin = user && user.uid === ADMIN_UID;
+
+  document.getElementById('auth')
+    .classList.toggle('hidden', !!user);
+
+  document.getElementById('register')
+    .classList.add('hidden');
+
+  document.getElementById('home')
+    .classList.toggle('hidden', !user || isAdmin);
+
+  document.getElementById('adminDashboard')
+    .classList.toggle('hidden', !isAdmin);
 });
 let selected=null;
 window.order=(name,price)=>{
@@ -162,6 +193,68 @@ window.confirmOrder = async () => {
   } catch (error) {
     console.error(error);
     alert('Order failed: ' + error.message);
+  }
+};
+window.loadOrders = async () => {
+  const list = document.getElementById('ordersList');
+  list.textContent = 'Loading orders...';
+
+  try {
+    const snapshot = await getDocs(collection(db, 'orders'));
+
+    list.replaceChildren();
+
+    if (snapshot.empty) {
+      list.textContent = 'No orders yet.';
+      return;
+    }
+
+    snapshot.forEach(orderDoc => {
+      const data = orderDoc.data();
+
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const details = document.createElement('p');
+      details.textContent =
+        'Food: ' + (data.foodName || '-') +
+        ' | Price: RM' + (data.price || '-') +
+        ' | Pickup: ' + (data.pickupTime || '-') +
+        ' | Status: ' + (data.status || 'Pending');
+
+      const status = document.createElement('select');
+
+      ['Pending', 'Preparing', 'Ready', 'Completed', 'Cancelled']
+        .forEach(value => {
+          const option = document.createElement('option');
+          option.value = value;
+          option.textContent = value;
+          option.selected = value === (data.status || 'Pending');
+          status.appendChild(option);
+        });
+
+      const updateButton = document.createElement('button');
+      updateButton.textContent = 'Update Status';
+      updateButton.className = 'full';
+
+      updateButton.onclick = async () => {
+        try {
+          await updateDoc(doc(db, 'orders', orderDoc.id), {
+            status: status.value
+          });
+          alert('Order status updated!');
+          window.loadOrders();
+        } catch (error) {
+          alert('Update failed: ' + error.message);
+        }
+      };
+
+      card.append(details, status, updateButton);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    list.textContent = 'Error: ' + error.message;
   }
 };
 </script>
