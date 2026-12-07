@@ -2,149 +2,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123D2B">
-  <title>QueueLess</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #F5F7F4;
-      color: #183B2B;
-    }
-    header {
-      background: #123D2B;
-      color: white;
-      padding: 25px 20px 30px;
-      border-radius: 0 0 25px 25px;
-    }
-    .logo { font-size: 27px; font-weight: bold; }
-    .tagline { font-size: 13px; margin-top: 7px; }
-    .welcome { margin-top: 30px; font-size: 23px; }
-    main { padding: 20px; max-width: 600px; margin: auto; }
-    input {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #ddd;
-      border-radius: 12px;
-      font-size: 15px;
-      margin: 12px 0 22px;
-    }
-    h2 { font-size: 19px; }
-    .categories {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      margin: 15px 0 25px;
-    }
-    .category {
-      background: #E5EEE7;
-      padding: 12px 16px;
-      border-radius: 20px;
-      white-space: nowrap;
-      font-size: 13px;
-    }
-    .food {
-      background: white;
-      padding: 15px;
-      border-radius: 16px;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 9px #0000000A;
-    }
-    .food p { color: #777; font-size: 13px; }
-    .price { font-weight: bold; color: #D68B36; }
-    button {
-      background: #123D2B;
-      color: white;
-      border: 0;
-      padding: 12px 16px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .pickup {
-      background: #E5EEE7;
-      padding: 18px;
-      border-radius: 16px;
-      margin-top: 25px;
-    }
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #888;
-      font-size: 12px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123D2B">
+<title>QueueLess</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f4f7f4;color:#173b2b}
+header{background:#123D2B;color:white;padding:28px 22px;border-radius:0 0 25px 25px}
+.logo{font-size:27px;font-weight:bold}
+main{max-width:480px;margin:auto;padding:22px}
+.card{background:white;padding:22px;border-radius:18px;margin:18px 0;box-shadow:0 3px 15px #0001}
+input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ddd;border-radius:10px}
+button{background:#123D2B;color:white;border:0;padding:13px;border-radius:10px;cursor:pointer}
+.full{width:100%}
+.secondary{background:#e5eee7;color:#123D2B}
+.hidden{display:none}
+.food{display:flex;justify-content:space-between;align-items:center;background:white;padding:15px;border-radius:14px;margin:12px 0}
+.price{color:#c68130;font-weight:bold}
+small{color:#777}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">🌿 QueueLess</div>
-    <div class="tagline">Order smart. Skip the queue.</div>
-    <div class="welcome">Good day, Student! 👋</div>
-    <p>What would you like to eat today?</p>
-  </header>
 
-  <main>
-    <input id="search" placeholder="🔍 Search your favourite food...">
+<header>
+<div class="logo">🌿 QueueLess</div>
+<p>Order smart. Skip the queue.</p>
+</header>
 
-    <h2>Explore Categories</h2>
-    <div class="categories">
-      <div class="category">🍚 Rice</div>
-      <div class="category">🍜 Noodles</div>
-      <div class="category">🍔 Fast Food</div>
-      <div class="category">🥤 Drinks</div>
-    </div>
+<main>
+<section id="auth">
+<div class="card">
+<h2>Welcome to QueueLess!</h2>
+<p>Login to your student account</p>
+<label>Email</label>
+<input id="email" type="email" placeholder="Enter your email">
+<label>Password</label>
+<input id="password" type="password" placeholder="Enter password">
+<button class="full" onclick="login()">Login</button>
+<p>New student? <a href="#" onclick="showRegister()">Register here</a></p>
+</div>
+</section>
 
-    <h2>Popular Menu</h2>
-    <div id="menu">
-      <div class="food">
-        <div><b>🍗 Chicken Rice</b><p>Delicious student favourite</p><span class="price">RM7.00</span></div>
-        <button onclick="order('Chicken Rice',7)">Order</button>
-      </div>
-      <div class="food">
-        <div><b>🍜 Fried Noodles</b><p>Freshly prepared</p><span class="price">RM5.00</span></div>
-        <button onclick="order('Fried Noodles',5)">Order</button>
-      </div>
-      <div class="food">
-        <div><b>🍛 Nasi Bujang</b><p>Simple and satisfying</p><span class="price">RM4.00</span></div>
-        <button onclick="order('Nasi Bujang',4)">Order</button>
-      </div>
-    </div>
+<section id="register" class="hidden">
+<div class="card">
+<h2>Create Account</h2>
+<input id="regEmail" type="email" placeholder="Email address">
+<input id="regPassword" type="password" placeholder="Password (at least 6 characters)">
+<button class="full" onclick="register()">Create Account</button>
+<p><a href="#" onclick="showLogin()">Back to Login</a></p>
+</div>
+</section>
 
-    <div class="pickup">
-      <h2>⏰ Scheduled Pickup</h2>
-      <p>Choose a suitable pickup time during your lecture break.</p>
-      <select id="pickup">
-        <option>10:00 AM</option>
-        <option>12:00 PM</option>
-        <option>2:00 PM</option>
-        <option>4:00 PM</option>
-      </select>
-    </div>
-  </main>
+<section id="home" class="hidden">
+<h2>Good day, Student! 👋</h2>
+<p>What would you like to eat today?</p>
+<button class="secondary" onclick="logout()">Logout</button>
+<h3>Popular Menu</h3>
+<div class="food">
+<div>🍗 Chicken Rice<br><span class="price">RM7.00</span></div>
+<button onclick="order('Chicken Rice',7)">Order</button>
+</div>
+<div class="food">
+<div>🍜 Fried Noodles<br><span class="price">RM5.00</span></div>
+<button onclick="order('Fried Noodles',5)">Order</button>
+</div>
+<div class="food">
+<div>🍛 Nasi Bujang<br><span class="price">RM4.00</span></div>
+<button onclick="order('Nasi Bujang',4)">Order</button>
+</div>
+<div class="card">
+<h3>⏰ Scheduled Pickup</h3>
+<select id="pickup">
+<option>10:00 AM</option>
+<option>12:00 PM</option>
+<option>2:00 PM</option>
+<option>4:00 PM</option>
+</select>
+<p id="selectedFood">Select your food above.</p>
+<button class="full" onclick="confirmOrder()">Confirm Order</button>
+</div>
+</section>
+</main>
 
-  <footer>© 2026 QueueLess | Order smart, save time.</footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
-  <script>
-    function order(name, price) {
-      const time = document.getElementById('pickup').value;
-      alert('Your order: ' + name + 
-        '\nPrice: RM' + price.toFixed(2) +
-        '\nPickup: ' + time +
-        '\n\nDemo order only!');
-    }
+const firebaseConfig = {
+  // MASUKKAN CONFIG FIREBASE AWAK DI SINI
+};
 
-    document.getElementById('search').addEventListener('input', function() {
-      const value = this.value.toLowerCase();
-      document.querySelectorAll('.food').forEach(food => {
-        food.style.display = food.innerText.toLowerCase().includes(value)
-          ? 'flex' : 'none';
-      });
-    });
-  </script>
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.showRegister=()=>{authSection(false);document.getElementById('register').classList.remove('hidden')};
+window.showLogin=()=>{authSection(true);document.getElementById('register').classList.add('hidden')};
+function authSection(show){document.getElementById('auth').classList.toggle('hidden',!show)}
+window.register=async()=>{
+try{
+await createUserWithEmailAndPassword(auth,document.getElementById('regEmail').value,document.getElementById('regPassword').value);
+alert('Account created!');
+}catch(e){alert(e.message)}
+};
+window.login=async()=>{
+try{await signInWithEmailAndPassword(auth,document.getElementById('email').value,document.getElementById('password').value)}
+catch(e){alert(e.message)}
+};
+window.logout=()=>signOut(auth);
+onAuthStateChanged(auth,user=>{
+document.getElementById('auth').classList.toggle('hidden',!!user);
+document.getElementById('register').classList.add('hidden');
+document.getElementById('home').classList.toggle('hidden',!user);
+});
+let selected=null;
+window.order=(name,price)=>{
+selected={name,price};
+document.getElementById('selectedFood').innerText=name+' — RM'+price.toFixed(2);
+};
+window.confirmOrder=()=>{
+if(!selected){alert('Please select food first');return}
+alert('Demo only: '+selected.name+' at '+document.getElementById('pickup').value);
+};
+</script>
 </body>
 </html>
