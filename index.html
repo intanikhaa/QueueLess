@@ -21,6 +21,13 @@ button{background:#123D2B;color:white;border:0;padding:13px;border-radius:10px;c
 .food{display:flex;justify-content:space-between;align-items:center;background:white;padding:15px;border-radius:14px;margin:12px 0}
 .price{color:#c68130;font-weight:bold}
 small{color:#777}
+.food img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
 </style>
 </head>
 <body>
@@ -69,16 +76,30 @@ small{color:#777}
 <button class="secondary" onclick="logout()">Logout</button>
 <h3>Popular Menu</h3>
 <div class="food">
-<div>🍗 Chicken Rice<br><span class="price">RM7.00</span></div>
-<button onclick="order('Chicken Rice',7)">Order</button>
+  <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=500"
+       alt="Chicken Rice">
+  <div>🍗 Chicken Rice<br>
+    <span class="price">RM7.00</span>
+  </div>
+  <button onclick="order('Chicken Rice',7)">Order</button>
 </div>
+
 <div class="food">
-<div>🍜 Fried Noodles<br><span class="price">RM5.00</span></div>
-<button onclick="order('Fried Noodles',5)">Order</button>
+  <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500"
+       alt="Fried Noodles">
+  <div>🍜 Fried Noodles<br>
+    <span class="price">RM5.00</span>
+  </div>
+  <button onclick="order('Fried Noodles',5)">Order</button>
 </div>
+
 <div class="food">
-<div>🍛 Nasi Bujang<br><span class="price">RM4.00</span></div>
-<button onclick="order('Nasi Bujang',4)">Order</button>
+  <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500"
+       alt="Nasi Bujang">
+  <div>🍛 Nasi Bujang<br>
+    <span class="price">RM4.00</span>
+  </div>
+  <button onclick="order('Nasi Bujang',4)">Order</button>
 </div>
 <div class="card">
 <h3>⏰ Scheduled Pickup</h3>
