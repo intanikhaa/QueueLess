@@ -624,6 +624,119 @@ input:focus, select:focus {
   font-size: 20px;
   }
   
+
+/* ===== CUTE FOOD CATEGORIES ===== */
+
+.category-section {
+  margin: 25px 0;
+}
+
+.category-section h3 {
+  color: #354d38;
+  font-size: 17px;
+  margin-bottom: 15px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.category-item {
+  text-align: center;
+}
+
+.category-icon {
+  background: linear-gradient(145deg, #f5f6e9, #e0ead8);
+  border-radius: 20px;
+  padding: 15px 5px;
+  font-size: 29px;
+  box-shadow: 0 5px 9px #526b4920;
+  border: 1px solid white;
+}
+
+.category-item p {
+  color: #526b49;
+  font-size: 11px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+@media(max-width:360px) {
+  .category-grid {
+    gap: 6px;
+  }
+
+  .category-icon {
+    font-size: 25px;
+    padding: 12px 3px;
+  }
+}
+  
+/* ===== CUTE 3D FOOD CARDS ===== */
+.menu-item {
+  position: relative;
+  overflow: hidden;
+  background: #fffefa;
+  border: 1px solid #e5ecd9;
+  border-radius: 23px;
+  box-shadow: 0 6px 15px #526b4920;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.menu-item:active {
+  transform: scale(.97);
+}
+
+.menu-item img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.menu-info {
+  padding: 13px;
+}
+
+.menu-info h3 {
+  color: #354d38;
+  font-size: 14px;
+  font-weight: bold;
+  min-height: 35px;
+}
+
+.menu-info p {
+  color: #78935f;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.menu-info button {
+  width: 100%;
+  border: none;
+  border-radius: 13px;
+  padding: 11px;
+  background: linear-gradient(135deg, #526b49, #9caf88);
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 4px 8px #526b4925;
+}
+
+.popular-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #fff1c9;
+  color: #8b6931;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: bold;
+  box-shadow: 0 3px 7px #00000015;
+  z-index: 2;
+}
 </style>
 </head>
 <body>
@@ -718,14 +831,41 @@ input:focus, select:focus {
       <input type="text" placeholder="Search your favourite food...">
     </div>
 
-    <h3>Popular Menu 🍽️</h3>
+    
+<div class="category-section">
+  <h3>🍽️ What are you craving?</h3>
 
+  <div class="category-grid">
+    <div class="category-item">
+      <div class="category-icon">🍚</div>
+      <p>Rice</p>
+    </div>
+
+    <div class="category-item">
+      <div class="category-icon">🍜</div>
+      <p>Noodles</p>
+    </div>
+
+    <div class="category-item">
+      <div class="category-icon">🥤</div>
+      <p>Drinks</p>
+    </div>
+
+    <div class="category-item">
+      <div class="category-icon">🍳</div>
+      <p>Others</p>
+    </div>
+  </div>
+</div>
+
+<h3>⭐ Popular Menu</h3>
     
 <div class="menu-grid">
 
   <!-- MENU MAKANAN -->
 
   <div class="menu-item">
+    <span class="popular-badge">⭐ POPULAR</span>
     <img src="https://images.unsplash.com/photo-1668839746796-c5bca3982957?auto=format&fit=crop&w=600" alt="Chicken Rice">
     <div class="menu-info">
       <h3>Chicken Rice</h3>
