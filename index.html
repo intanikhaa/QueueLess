@@ -760,16 +760,26 @@ snapshot.forEach(orderDoc => {
 const details = document.createElement('p');
 
 
+const orderItems = Array.isArray(data.items)
+  ? data.items.map(item =>
+      `${item.foodName} × ${item.quantity} — RM${(Number(item.price) * Number(item.quantity)).toFixed(2)}`
+    ).join("\n")
+  : `${data.foodName || "-"} — RM${data.price || "-"}`;
+
+const totalPrice = data.total !== undefined
+  ? Number(data.total)
+  : Number(data.price || 0);
+
 details.textContent =
-  'Student: ' + (data.studentName || '-') +
-  ' | Food: ' + (data.foodName || '-') +
-  ' | Price: RM' + (data.price || '-') +
-  ' | Pickup Time: ' + (data.pickupTime || '-') +
-  ' | Add-ons: ' + (data.addons || 'None') +
-  ' | Other Request: ' + (data.otherAddon || '-') +
-  ' | Collection: ' + (data.collectionType || 'Pickup') +
-  ' | Room Number: ' + (data.roomNumber || '-') +
-  ' | Status: ' + (data.status || 'Pending');
+  `Student: ${data.studentName || "-"}\n` +
+  `Food:\n${orderItems}\n` +
+  `Total: RM${totalPrice.toFixed(2)}\n` +
+  `Pickup Time: ${data.pickupTime || "-"}\n` +
+  `Add-ons: ${data.addons || "None"}\n` +
+  `Other Request: ${data.otherAddon || "-"}\n` +
+  `Collection: ${data.collectionType || "Pickup"}\n` +
+  `Room Number: ${data.roomNumber || "-"}\n` +
+  `Status: ${data.status || "Pending"}`;
   
       
         'Food: ' + (data.foodName || '-') +
