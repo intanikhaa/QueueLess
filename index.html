@@ -857,11 +857,22 @@ window.loadMyOrders = () => {
       card.className = 'card';
 
       const details = document.createElement('p');
-      details.textContent =
-        'Food: ' + (data.foodName || '-') +
-        ' | Price: RM' + (data.price || '-') +
-        ' | Pickup: ' + (data.pickupTime || '-');
+      const orderItems = Array.isArray(data.items)
+  ? data.items.map(item =>
+      `${item.foodName} × ${item.quantity} — RM${(Number(item.price) * Number(item.quantity)).toFixed(2)}`
+    ).join("\n")
+  : `${data.foodName || "-"} — RM${data.price || "-"}`;
 
+const totalPrice = data.total !== undefined
+  ? Number(data.total)
+  : Number(data.price || 0);
+
+details.textContent =
+  `Food:\n${orderItems}\n` +
+  `Total: RM${totalPrice.toFixed(2)}\n` +
+  `Pickup: ${data.pickupTime || "-"}`;
+      
+details.style.whiteSpace = "pre-line";
       const status = document.createElement('h3');
       status.textContent = 'Status: ' + (data.status || 'Pending');
 
