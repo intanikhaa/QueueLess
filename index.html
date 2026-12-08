@@ -1342,6 +1342,48 @@ input:focus, select:focus {
     </button>
   </div>
 </section>
+
+  
+<section id="receiptPage" class="hidden">
+  <div class="card">
+    <div style="text-align:center;">
+      <h2>🌿 QueueLess</h2>
+      <h3>🧾 Order Receipt</h3>
+      <p style="color:green;font-weight:bold;">
+        ORDER SUBMITTED SUCCESSFULLY
+      </p>
+      <p>Thank you for your order!</p>
+    </div>
+
+    <hr>
+
+    <p><b>Order ID:</b> <span id="receiptOrderId">-</span></p>
+    <p><b>Student Name:</b> <span id="receiptName">-</span></p>
+    <p><b>Collection:</b> <span id="receiptCollection">-</span></p>
+    <p><b>Room Number:</b> <span id="receiptRoom">-</span></p>
+    <p><b>Pickup Time:</b> <span id="receiptTime">-</span></p>
+    <p><b>Payment:</b> <span id="receiptPayment">-</span></p>
+
+    <hr>
+
+    <h3>Ordered Items</h3>
+    <div id="receiptItems"></div>
+
+    <hr>
+
+    <h2 style="text-align:right;">
+      Total: RM <span id="receiptTotal">0.00</span>
+    </h2>
+
+    <button class="full" onclick="window.print()">
+      Print Receipt
+    </button>
+
+    <button class="secondary full" onclick="showMenu()">
+      Back to Menu
+    </button>
+  </div>
+</section>
   
   <section id="adminDashboard" class="hidden">
   <div class="card">
@@ -1433,7 +1475,35 @@ document.getElementById('selectedFood').innerText=name+' — RM'+price.toFixed(2
 
 window.pendingOrderData = null;
 
-window.confirmOrder = async () => {
+
+window.showReceipt = function(orderId, data) {
+  document.getElementById("receiptOrderId").textContent = orderId;
+  document.getElementById("receiptName").textContent = data.studentName;
+  document.getElementById("receiptCollection").textContent = data.collectionType;
+  document.getElementById("receiptRoom").textContent = data.roomNumber || "-";
+  document.getElementById("receiptTime").textContent = data.pickupTime;
+  document.getElementById("receiptPayment").textContent = data.paymentMethod;
+
+  document.getElementById("receiptItems").textContent =
+    data.items.map(item =>
+      item.foodName + " x " + item.quantity +
+      " - RM " + (item.price * item.quantity).toFixed(2)
+    ).join("\n");
+
+  document.getElementById("receiptItems").style.whiteSpace = "pre-line";
+
+  document.getElementById("receiptTotal").textContent =
+    Number(data.total).toFixed(2);
+
+  document.getElementById("menuPage").classList.add("hidden");
+  document.getElementById("cartPage").classList.add("hidden");
+  document.getElementById("checkoutPage").classList.add("hidden");
+  document.getElementById("paymentPage").classList.add("hidden");
+
+  document.getElementById("receiptPage").classList.remove("hidden");
+};
+  
+  window.confirmOrder = async () => {
   const user = auth.currentUser;
 
   if (!user) {
@@ -1521,21 +1591,23 @@ window.confirmOrder = async () => {
   }
 
   try {
-    await addDoc(collection(db, "orders"), {
-      ...window.pendingOrderData,
-      status: "Submitted",
-      paymentStatus: "Cash on pickup",
-      createdAt: serverTimestamp()
-    });
+    
+const submittedOrder = window.pendingOrderData;
 
-    alert("Order Submitted Successfully!");
+const orderRef = await addDoc(collection(db, "orders"), {
+  ...submittedOrder,
+  status: "Submitted",
+  paymentStatus: "Cash on pickup",
+  createdAt: serverTimestamp()
+});
 
-    window.pendingOrderData = null;
-    cart = [];
-    updateCartCount();
-    renderCart();
-    showMenu();
+window.pendingOrderData = null;
+cart = [];
+updateCartCount();
+renderCart();
 
+showReceipt(orderRef.id, submittedOrder);
+    
   } catch (error) {
     console.error(error);
     alert("Order failed: " + error.message);
@@ -1549,23 +1621,23 @@ window.submitPaymentProof = async () => {
   }
 
   try {
-    await addDoc(collection(db, "orders"), {
-      ...window.pendingOrderData,
-      status: "Submitted",
-      paymentStatus: "Student marked as paid",
-      createdAt: serverTimestamp()
-    });
+    
+const submittedOrder = window.pendingOrderData;
 
-    alert("Payment submitted! Your order has been submitted successfully.");
+const orderRef = await addDoc(collection(db, "orders"), {
+  ...submittedOrder,
+  status: "Submitted",
+  paymentStatus: "Student marked as paid",
+  createdAt: serverTimestamp()
+});
 
-    window.pendingOrderData = null;
-    cart = [];
-    updateCartCount();
-    renderCart();
+window.pendingOrderData = null;
+cart = [];
+updateCartCount();
+renderCart();
 
-    document.getElementById("paymentPage").classList.add("hidden");
-    showMenu();
-
+showReceipt(orderRef.id, submittedOrder);
+    
   } catch (error) {
     console.error(error);
     alert("Submission failed: " + error.message);
