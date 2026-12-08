@@ -969,15 +969,34 @@ window.showMenu = function() {
     const div = document.createElement("div");
     div.className = "card";
 
-    div.innerHTML = `
+    const foodImages = {
+  "Chicken Rice": "https://images.unsplash.com/photo-1741241857887-321f7fbcacf2?w=500",
+  "Fried Noodles": "https://images.unsplash.com/photo-1767324672583-8818531f650a?w=500",
+  "Nasi Bujang": "https://images.unsplash.com/photo-1654155291968-9e752558a268?w=500"
+};
+
+div.innerHTML = `
+  <div class="cart-food">
+    <img src="${foodImages[item.name]}" alt="${item.name}">
+
+    <div class="cart-food-info">
       <h3>${item.name}</h3>
       <p>RM${item.price.toFixed(2)}</p>
-      <button onclick="changeQuantity(${index}, -1)">−</button>
-      <strong> ${item.quantity} </strong>
-      <button onclick="changeQuantity(${index}, 1)">+</button>
-      <button onclick="removeFromCart(${index})">Remove</button>
+
+      <div class="cart-quantity">
+        <button onclick="changeQuantity(${index}, -1)">−</button>
+        <strong>${item.quantity}</strong>
+        <button onclick="changeQuantity(${index}, 1)">+</button>
+      </div>
+
+      <button onclick="removeFromCart(${index})">
+        Remove
+      </button>
+
       <p>Subtotal: RM${subtotal.toFixed(2)}</p>
-    `;
+    </div>
+  </div>
+`;
 
     cartItems.appendChild(div);
   });
