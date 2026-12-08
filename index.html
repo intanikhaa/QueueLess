@@ -323,51 +323,7 @@ window.loadMyOrders = () => {
     list.textContent = 'Error: ' + error.message;
   });
 };
-
-  if (!user) {
-    list.textContent = 'Please login first.';
-    return;
-  }
-
-  list.textContent = 'Loading your orders...';
-
-  try {
-    const q = query(
-      collection(db, 'orders'),
-      where('userId', '==', user.uid)
-    );
-
-    const snapshot = await getDocs(q);
-    list.replaceChildren();
-
-    if (snapshot.empty) {
-      list.textContent = 'You have no orders yet.';
-      return;
-    }
-
-    snapshot.forEach(orderDoc => {
-      const data = orderDoc.data();
-
-      const card = document.createElement('div');
-      card.className = 'card';
-
-      const details = document.createElement('p');
-      details.textContent =
-        'Food: ' + (data.foodName || '-') +
-        ' | Price: RM' + (data.price || '-') +
-        ' | Pickup: ' + (data.pickupTime || '-');
-
-      const status = document.createElement('p');
-      status.textContent = 'Status: ' + (data.status || 'Pending');
-
-      card.append(details, status);
-      list.appendChild(card);
-    });
-
-  } catch (error) {
-    list.textContent = 'Error: ' + error.message;
-  }
-};
+  
 </script>
 </body>
 </html>
