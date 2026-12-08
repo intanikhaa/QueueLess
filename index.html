@@ -552,6 +552,78 @@ input:focus, select:focus {
   border-radius: 20px;
 }
   
+
+/* ===== CUTE QUEUELESS BANNER ===== */
+
+.cute-banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 165px;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #dce9d1, #f5f2df);
+  box-shadow: 0 6px 15px #526b4920;
+}
+
+.banner-text {
+  position: relative;
+  z-index: 2;
+  max-width: 68%;
+}
+
+.banner-tag {
+  display: inline-block;
+  background: #fffdf4;
+  color: #526b49;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.banner-text h2 {
+  color: #354d38;
+  font-size: 30px;
+  margin: 12px 0 3px;
+}
+
+.banner-text h3 {
+  color: #526b49;
+  font-size: 13px;
+  margin: 0;
+}
+
+.banner-text p {
+  color: #82936f;
+  font-size: 11px;
+}
+
+.banner-bear {
+  font-size: 65px;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 5px 4px #526b4930);
+}
+
+.banner-bear span {
+  position: absolute;
+  font-size: 27px;
+  right: -5px;
+  bottom: 0;
+}
+
+.banner-decoration {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  color: #b4c99d;
+  font-size: 20px;
+  }
+  
 </style>
 </head>
 <body>
@@ -624,6 +696,24 @@ input:focus, select:focus {
       <button onclick="logout()">Logout</button>
     </div>
 
+  
+<!-- QUEUELESS CUTE WELCOME BANNER -->
+<div class="cute-banner">
+  <div class="banner-text">
+    <span class="banner-tag">🌿 QUEUELESS CAFE</span>
+    <h2>Hungry?</h2>
+    <h3>Let's eat something yummy!</h3>
+    <p>Good food, happy mood ♡</p>
+  </div>
+
+  <div class="banner-bear">
+    🧸
+    <span>👨🏻‍🍳</span>
+  </div>
+
+  <div class="banner-decoration">✦ ♡ ✦</div>
+</div>
+    
     <div class="menu-search">
       <input type="text" placeholder="Search your favourite food...">
     </div>
