@@ -195,11 +195,28 @@ background-repeat: no-repeat;
   color: #666;
 }
 
+
 @media (max-width: 600px) {
   .order-options {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .option-column {
+    padding: 9px;
+  }
+
+  .option-column h3 {
+    font-size: 12px;
+  }
+
+  .option-column input,
+  .option-column select {
+    font-size: 11px;
+    padding: 7px;
   }
 }
+  
   
 </style>
 </head>
@@ -302,7 +319,18 @@ background-repeat: no-repeat;
 
 <div class="order-options">
 
-  <div class="option-column">
+
+<div class="option-column">
+  <h3>👤 Student Name</h3>
+  <input
+    type="text"
+    id="studentName"
+    placeholder="Your name"
+    required
+  >
+</div>
+  
+<div class="option-column">
     <h3>⏰ Scheduled Pickup</h3>
     <input
       type="time"
@@ -455,6 +483,14 @@ window.confirmOrder = async () => {
 
   const pickupTime = document.getElementById('pickup').value;
   
+const studentName = document.getElementById('studentName').value.trim();
+
+if (!studentName) {
+  alert("Please enter your name.");
+  return;
+}
+  
+  
 const addons = document.getElementById('addons').value;
 const otherAddon = document.getElementById('otherAddon').value;
 const collectionType = document.getElementById('collection').value;
@@ -479,16 +515,15 @@ if ((hours >= 2 && hours < 7) || (hours === 1 && minutes > 0)) {
 
   try {
     await addDoc(collection(db, "orders"), {
+      studentName: studentName,
       foodName: selected.name,
       price: String(selected.price ?? ""),
-      
-pickupTime: pickupTime,
-addons: addons,
-otherAddon: otherAddon,
-collectionType: collectionType,
-roomNumber: collectionType === "Delivery" ? roomNumber : "",
-status: "Pending",
-      
+      pickupTime: pickupTime, 
+      addons: addons,
+      otherAddon: otherAddon,
+      collectionType: collectionType,
+      roomNumber: collectionType === "Delivery" ? roomNumber : "",
+      status: "Pending",
       userId: user.uid,
       userEmail: user.email,
       createdAt: serverTimestamp()
@@ -527,8 +562,10 @@ snapshot.forEach(orderDoc => {
       
 const details = document.createElement('p');
 
+
 details.textContent =
-  'Food: ' + (data.foodName || '-') +
+  'Student: ' + (data.studentName || '-') +
+  ' | Food: ' + (data.foodName || '-') +
   ' | Price: RM' + (data.price || '-') +
   ' | Pickup Time: ' + (data.pickupTime || '-') +
   ' | Add-ons: ' + (data.addons || 'None') +
@@ -536,6 +573,7 @@ details.textContent =
   ' | Collection: ' + (data.collectionType || 'Pickup') +
   ' | Room Number: ' + (data.roomNumber || '-') +
   ' | Status: ' + (data.status || 'Pending');
+  
       
         'Food: ' + (data.foodName || '-') +
         ' | Price: RM' + (data.price || '-') +
