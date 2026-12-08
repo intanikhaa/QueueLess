@@ -649,56 +649,67 @@ selected={name,price};
 document.getElementById('selectedFood').innerText=name+' — RM'+price.toFixed(2);
 };
 window.confirmOrder = async () => {
-  if (!selected) {
-    alert('Please select food first');
-    return;
-  }
-
   const user = auth.currentUser;
 
   if (!user) {
-    alert('Please login first');
+    alert("Please login first!");
     return;
   }
 
-  const pickupTime = document.getElementById('pickup').value;
-  
-const studentName = document.getElementById('studentName').value.trim();
+  if (cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
 
-if (!studentName) {
-  alert("Please enter your name.");
-  return;
-}
-  
-  
-const addons = document.getElementById('addons').value;
-const otherAddon = document.getElementById('otherAddon').value;
-const collectionType = document.getElementById('collection').value;
-const roomNumber = document.getElementById('roomNumber').value;
+  const studentName = document.getElementById("studentName").value.trim();
+  const pickupTime = document.getElementById("pickup").value;
+  const addons = document.getElementById("addons").value;
+  const otherAddon = document.getElementById("otherAddon").value;
+  const collectionType = document.getElementById("collection").value;
+  const roomNumber = document.getElementById("roomNumber").value;
 
-if (collectionType === "Delivery" && !roomNumber.trim()) {
-  alert("Please enter your room number.");
-  return;
-}
-  
+  if (!studentName) {
+    alert("Please enter your name.");
+    return;
+  }
+
   if (!pickupTime) {
-  alert("Please select your pickup time.");
-  return;
-}
+    alert("Please select your pickup time.");
+    return;
+  }
 
-const [hours, minutes] = pickupTime.split(":").map(Number);
+  const [hours, minutes] = pickupTime.split(":").map(Number);
 
-if ((hours >= 2 && hours < 7) || (hours === 1 && minutes > 0)) {
-  alert("Please choose a time between 7:00 AM and 1:00 AM.");
-  return;
-}
+  if ((hours >= 2 && hours < 7) || (hours === 1 && minutes > 0)) {
+    alert("Please choose a time between 7:00 AM and 1:00 AM.");
+    return;
+  }
+
+  if (collectionType === "Delivery" && !roomNumber.trim()) {
+    alert("Please enter your room number.");
+    return;
+  }
+
+  const total = cart.reduce(
+    (sum, item) => sum + item.price * item.quantity, 0
+  );
 
   try {
     await addDoc(collection(db, "orders"), {
       studentName: studentName,
-      foodName: selected.name,
-      price: String(selected.price ?? ""),
-      pickupTime: pickupTime, 
+
+      items: cart.map(item => ({
+        foodName: item.name,
+        price: item.price,
+        quantity: item.quantity
+      })),
+
+      total: total,
+      totalQuantity: cart.reduce(
+        (sum, item) => sum + item.quantity, 0
+      ),
+
+      pickupTime: pickupTime,
       addons: addons,
       otherAddon: otherAddon,
       collectionType: collectionType,
@@ -709,10 +720,16 @@ if ((hours >= 2 && hours < 7) || (hours === 1 && minutes > 0)) {
       createdAt: serverTimestamp()
     });
 
-    alert('Order submitted successfully!');
+    alert("Group Order Submitted Successfully!");
+
+    cart = [];
+    updateCartCount();
+    renderCart();
+    showMenu();
+
   } catch (error) {
     console.error(error);
-    alert('Order failed: ' + error.message);
+    alert("Order failed: " + error.message);
   }
 };
 window.loadOrders = async () => {
