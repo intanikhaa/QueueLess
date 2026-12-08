@@ -160,6 +160,47 @@ background-repeat: no-repeat;
   object-fit: cover;
   display: block;
 }
+
+.order-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.option-column {
+  background: #f4f8f4;
+  padding: 12px;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.option-column h3 {
+  font-size: 14px;
+  margin-top: 0;
+}
+
+.option-column input,
+.option-column select {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #cbd8ce;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 12px;
+}
+
+.option-column p {
+  font-size: 11px;
+  color: #666;
+}
+
+@media (max-width: 600px) {
+  .order-options {
+    grid-template-columns: 1fr;
+  }
+}
+  
 </style>
 </head>
 <body>
@@ -258,15 +299,57 @@ background-repeat: no-repeat;
   <button onclick="order('Nasi Bujang',4)">Order</button>
 </div>
 <div class="card">
-<h3>⏰ Scheduled Pickup</h3>
-<input
-  type="time"
-  id="pickup"
-  required
->
-<p style="font-size:12px;color:#666;">
-  Available: 7:00 AM – 1:00 AM
-</p>
+
+<div class="order-options">
+
+  <div class="option-column">
+    <h3>⏰ Scheduled Pickup</h3>
+    <input
+      type="time"
+      id="pickup"
+      required
+    >
+    <p>Available: 7:00 AM – 1:00 AM</p>
+  </div>
+
+<div class="option-column">
+  <h3>🍳 Add-ons</h3>
+
+  <select id="addons" onchange="toggleOtherAddon()">
+    <option value="None">No Add-ons</option>
+    <option value="Tambah telur mata">Tambah telur mata</option>
+    <option value="Sayur lebih">Sayur lebih</option>
+    <option value="Taknak sayur">Taknak sayur</option>
+    <option value="Nasi lebih">Nasi lebih</option>
+    <option value="Lain-lain">Lain-lain</option>
+  </select>
+
+  <input
+    type="text"
+    id="otherAddon"
+    placeholder="Nyatakan permintaan..."
+    class="hidden"
+  >
+</div>
+ 
+<div class="option-column">
+  <h3>🚚 Collection</h3>
+
+  <select id="collection" onchange="toggleDelivery()">
+    <option value="Pickup">Pickup sendiri</option>
+    <option value="Delivery">Delivery</option>
+  </select>
+
+  <input
+    type="text"
+    id="roomNumber"
+    placeholder="Masukkan nombor bilik"
+    class="hidden"
+  >
+</div>
+  
+</div>
+  
 <p id="selectedFood">Select your food above.</p>
 <button class="full" onclick="confirmOrder()">Confirm Order</button>
 </div>
@@ -371,6 +454,17 @@ window.confirmOrder = async () => {
   }
 
   const pickupTime = document.getElementById('pickup').value;
+  
+const addons = document.getElementById('addons').value;
+const otherAddon = document.getElementById('otherAddon').value;
+const collectionType = document.getElementById('collection').value;
+const roomNumber = document.getElementById('roomNumber').value;
+
+if (collectionType === "Delivery" && !roomNumber.trim()) {
+  alert("Please enter your room number.");
+  return;
+}
+  
   if (!pickupTime) {
   alert("Please select your pickup time.");
   return;
@@ -387,8 +481,14 @@ if ((hours >= 2 && hours < 7) || (hours === 1 && minutes > 0)) {
     await addDoc(collection(db, "orders"), {
       foodName: selected.name,
       price: String(selected.price ?? ""),
-      pickupTime: pickupTime,
-      status: "Pending",
+      
+pickupTime: pickupTime,
+addons: addons,
+otherAddon: otherAddon,
+collectionType: collectionType,
+roomNumber: collectionType === "Delivery" ? roomNumber : "",
+status: "Pending",
+      
       userId: user.uid,
       userEmail: user.email,
       createdAt: serverTimestamp()
@@ -420,8 +520,19 @@ window.loadOrders = async () => {
       const card = document.createElement('div');
       card.className = 'card';
 
-      const details = document.createElement('p');
-      details.textContent =
+      
+const details = document.createElement('p');
+
+details.textContent =
+  'Food: ' + (data.foodName || '-') +
+  ' | Price: RM' + (data.price || '-') +
+  ' | Pickup Time: ' + (data.pickupTime || '-') +
+  ' | Add-ons: ' + (data.addons || 'None') +
+  ' | Other Request: ' + (data.otherAddon || '-') +
+  ' | Collection: ' + (data.collectionType || 'Pickup') +
+  ' | Room Number: ' + (data.roomNumber || '-') +
+  ' | Status: ' + (data.status || 'Pending');
+      
         'Food: ' + (data.foodName || '-') +
         ' | Price: RM' + (data.price || '-') +
         ' | Pickup: ' + (data.pickupTime || '-') +
@@ -513,6 +624,32 @@ window.loadMyOrders = () => {
     list.textContent = 'Error: ' + error.message;
   });
 };
+  
+
+function toggleOtherAddon() {
+  const addon = document.getElementById("addons").value;
+  const otherInput = document.getElementById("otherAddon");
+
+  if (addon === "Lain-lain") {
+    otherInput.classList.remove("hidden");
+  } else {
+    otherInput.classList.add("hidden");
+    otherInput.value = "";
+  }
+}
+  
+
+function toggleDelivery() {
+  const collection = document.getElementById("collection").value;
+  const roomInput = document.getElementById("roomNumber");
+
+  if (collection === "Delivery") {
+    roomInput.classList.remove("hidden");
+  } else {
+    roomInput.classList.add("hidden");
+    roomInput.value = "";
+  }
+}
   
 </script>
 </body>
