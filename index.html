@@ -626,7 +626,8 @@ window.loadMyOrders = () => {
 };
   
 
-function toggleOtherAddon() {
+
+window.toggleOtherAddon = function() {
   const addon = document.getElementById("addons").value;
   const otherInput = document.getElementById("otherAddon");
 
@@ -636,10 +637,10 @@ function toggleOtherAddon() {
     otherInput.classList.add("hidden");
     otherInput.value = "";
   }
-}
+};
   
-
-function toggleDelivery() {
+  
+window.toggleDelivery = function() {
   const collection = document.getElementById("collection").value;
   const roomInput = document.getElementById("roomNumber");
 
@@ -649,7 +650,8 @@ function toggleDelivery() {
     roomInput.classList.add("hidden");
     roomInput.value = "";
   }
-}
+};
+  
   
 </script>
 </body>
