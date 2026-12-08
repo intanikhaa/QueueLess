@@ -407,6 +407,151 @@ background-repeat: no-repeat;
     min-width: 78px;
   }
   }
+  
+/* ===== QUEUELESS CUTE 3D THEME ===== */
+
+:root {
+  --sage: #9caf88;
+  --dark-sage: #526b49;
+  --deep-green: #354d38;
+  --cream: #fffdf4;
+  --soft-green: #edf3e8;
+  --gold: #e6bd70;
+}
+
+body {
+  background: var(--cream);
+  color: var(--deep-green);
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+}
+
+header {
+  background: linear-gradient(135deg, #526b49, #9caf88);
+  color: white;
+  border-radius: 0 0 30px 30px;
+  box-shadow: 0 5px 15px #526b4925;
+}
+
+.logo {
+  font-size: 29px;
+  letter-spacing: -1px;
+  text-shadow: 2px 3px 3px #263b2845;
+}
+
+main {
+  padding: 20px 17px;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e8eddf;
+  border-radius: 23px;
+  box-shadow: 0 5px 15px #526b4912;
+}
+
+button {
+  background: linear-gradient(135deg, #526b49, #829b70);
+  color: white;
+  border-radius: 15px;
+  font-weight: bold;
+  box-shadow: 0 4px 8px #526b4920;
+  transition: transform .2s ease;
+}
+
+button:active {
+  transform: scale(.97);
+}
+
+.secondary {
+  background: #eaf0e4;
+  color: #526b49;
+  box-shadow: none;
+}
+
+.menu-top {
+  background: #edf3e8;
+  padding: 19px;
+  border-radius: 22px;
+}
+
+.menu-top h2 {
+  color: #354d38;
+  line-height: 1.4;
+}
+
+.menu-search input {
+  background: white;
+  border: 2px solid #e6eddf;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 3px 10px #526b4910;
+}
+
+.menu-grid {
+  gap: 15px;
+}
+
+.menu-item {
+  border-radius: 21px;
+  border: 1px solid #e9eddf;
+  box-shadow: 0 5px 14px #526b4915;
+  transition: transform .2s ease;
+}
+
+.menu-item img {
+  height: 135px;
+  border-radius: 0;
+}
+
+.menu-info {
+  padding: 13px;
+}
+
+.menu-info h3 {
+  color: #354d38;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.menu-info p {
+  color: #718b5e;
+}
+
+.menu-info button {
+  border-radius: 12px;
+  padding: 11px;
+}
+
+.drink-heading {
+  color: #526b49;
+  margin-top: 30px;
+}
+
+.cart-floating {
+  border-radius: 18px;
+  padding: 17px;
+  background: linear-gradient(135deg, #526b49, #829b70);
+}
+
+.cart-summary {
+  background: #edf3e8;
+  border: 1px solid #e0e9d9;
+  border-radius: 22px;
+}
+
+input, select {
+  border-radius: 13px;
+  border-color: #dce6d7;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #9caf88;
+}
+
+#cartItems .card {
+  border-radius: 20px;
+}
+  
 </style>
 </head>
 <body>
