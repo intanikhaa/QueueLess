@@ -514,8 +514,12 @@ window.loadOrders = async () => {
       return;
     }
 
-    snapshot.forEach(orderDoc => {
-      const data = orderDoc.data();
+    
+snapshot.forEach(orderDoc => {
+  const data = orderDoc.data();
+
+  if (data.status === "Completed") return;
+  
 
       const card = document.createElement('div');
       card.className = 'card';
