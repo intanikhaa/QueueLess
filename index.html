@@ -116,7 +116,7 @@ small{color:#777}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-  import {
+import {
   getFirestore,
   collection,
   addDoc,
@@ -125,6 +125,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebas
   doc,
   query,
   where,
+  onSnapshot,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
@@ -271,9 +272,57 @@ window.loadOrders = async () => {
     list.textContent = 'Error: ' + error.message;
   }
 };
-window.loadMyOrders = async () => {
+window.loadMyOrders = () => {
   const user = auth.currentUser;
   const list = document.getElementById('myOrdersList');
+
+  if (!user) {
+    list.textContent = 'Please login first.';
+    return;
+  }
+
+  if (window.unsubscribeMyOrders) {
+    window.unsubscribeMyOrders();
+  }
+
+  list.textContent = 'Loading your orders...';
+
+  const q = query(
+    collection(db, 'orders'),
+    where('userId', '==', user.uid)
+  );
+
+  window.unsubscribeMyOrders = onSnapshot(q, snapshot => {
+    list.replaceChildren();
+
+    if (snapshot.empty) {
+      list.textContent = 'You have no orders yet.';
+      return;
+    }
+
+    snapshot.forEach(orderDoc => {
+      const data = orderDoc.data();
+
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const details = document.createElement('p');
+      details.textContent =
+        'Food: ' + (data.foodName || '-') +
+        ' | Price: RM' + (data.price || '-') +
+        ' | Pickup: ' + (data.pickupTime || '-');
+
+      const status = document.createElement('h3');
+      status.textContent = 'Status: ' + (data.status || 'Pending');
+
+      card.append(details, status);
+      list.appendChild(card);
+    });
+
+  }, error => {
+    list.textContent = 'Error: ' + error.message;
+  });
+};
 
   if (!user) {
     list.textContent = 'Please login first.';
