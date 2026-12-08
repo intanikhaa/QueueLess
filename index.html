@@ -1287,6 +1287,20 @@ input:focus, select:focus {
 
       </div>
 
+      
+<div class="form-group">
+  <label>Payment Method</label>
+
+  <select id="paymentMethod">
+    <option value="Cash">Cash</option>
+    <option value="Cashless">Cashless (QR Code Cafe)</option>
+  </select>
+
+  <p id="paymentNote">
+    Choose your payment method.
+  </p>
+</div>
+      
       <button class="full" onclick="confirmOrder()">
         Confirm Order
       </button>
@@ -1297,7 +1311,39 @@ input:focus, select:focus {
 
 </section>
   
-<section id="adminDashboard" class="hidden">
+
+<section id="paymentPage" class="hidden">
+  <div class="card">
+    <h2>💳 Cafe Payment</h2>
+    <p>Please scan the QR code below to pay.</p>
+
+    <div style="text-align:center; padding:20px;">
+      <h3>CAFETERIA QR CODE</h3>
+
+      <div style="background:#f4f4f4; padding:15px; border-radius:12px;">
+        <img
+          src="https://placehold.co/250x250/png?text=CAFE+QR+CODE"
+          alt="Sample Cafe QR Code"
+          style="width:220px; max-width:100%;"
+        >
+      </div>
+
+      <p><b>Sample QR only – replace with real cafe QR.</b></p>
+    </div>
+
+    <h3>Total Payment: RM <span id="paymentTotal">0.00</span></h3>
+
+    <p id="paymentStatus">
+      Waiting for payment confirmation.
+    </p>
+
+    <button class="full" onclick="submitPaymentProof()">
+      I've Made Payment
+    </button>
+  </div>
+</section>
+  
+  <section id="adminDashboard" class="hidden">
   <div class="card">
     <h2>🌿 Cafeteria Dashboard</h2>
     <p>Manage student orders</p>
@@ -1384,6 +1430,9 @@ window.order=(name,price)=>{
 selected={name,price};
 document.getElementById('selectedFood').innerText=name+' — RM'+price.toFixed(2);
 };
+
+window.pendingOrderData = null;
+
 window.confirmOrder = async () => {
   const user = auth.currentUser;
 
@@ -1403,6 +1452,10 @@ window.confirmOrder = async () => {
   const otherAddon = document.getElementById("otherAddon").value;
   const collectionType = document.getElementById("collection").value;
   const roomNumber = document.getElementById("roomNumber").value;
+
+  const paymentMethod = collectionType === "Delivery"
+    ? "Cashless"
+    : document.getElementById("paymentMethod").value;
 
   if (!studentName) {
     alert("Please enter your name.");
@@ -1430,34 +1483,54 @@ window.confirmOrder = async () => {
     (sum, item) => sum + item.price * item.quantity, 0
   );
 
+  window.pendingOrderData = {
+    studentName: studentName,
+
+    items: cart.map(item => ({
+      foodName: item.name,
+      price: item.price,
+      quantity: item.quantity
+    })),
+
+    total: total,
+
+    totalQuantity: cart.reduce(
+      (sum, item) => sum + item.quantity, 0
+    ),
+
+    pickupTime: pickupTime,
+    addons: addons,
+    otherAddon: otherAddon,
+    collectionType: collectionType,
+    roomNumber: collectionType === "Delivery" ? roomNumber : "",
+    paymentMethod: paymentMethod,
+    userId: user.uid,
+    userEmail: user.email
+  };
+
+  if (paymentMethod === "Cashless") {
+    document.getElementById("paymentTotal").textContent =
+      total.toFixed(2);
+
+    document.getElementById("checkoutPage").classList.add("hidden");
+    document.getElementById("cartPage").classList.add("hidden");
+    document.getElementById("menuPage").classList.add("hidden");
+    document.getElementById("paymentPage").classList.remove("hidden");
+
+    return;
+  }
+
   try {
     await addDoc(collection(db, "orders"), {
-      studentName: studentName,
-
-      items: cart.map(item => ({
-        foodName: item.name,
-        price: item.price,
-        quantity: item.quantity
-      })),
-
-      total: total,
-      totalQuantity: cart.reduce(
-        (sum, item) => sum + item.quantity, 0
-      ),
-
-      pickupTime: pickupTime,
-      addons: addons,
-      otherAddon: otherAddon,
-      collectionType: collectionType,
-      roomNumber: collectionType === "Delivery" ? roomNumber : "",
-      status: "Pending",
-      userId: user.uid,
-      userEmail: user.email,
+      ...window.pendingOrderData,
+      status: "Submitted",
+      paymentStatus: "Cash on pickup",
       createdAt: serverTimestamp()
     });
 
-    alert("Group Order Submitted Successfully!");
+    alert("Order Submitted Successfully!");
 
+    window.pendingOrderData = null;
     cart = [];
     updateCartCount();
     renderCart();
@@ -1468,6 +1541,37 @@ window.confirmOrder = async () => {
     alert("Order failed: " + error.message);
   }
 };
+
+window.submitPaymentProof = async () => {
+  if (!window.pendingOrderData) {
+    alert("No pending order found!");
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, "orders"), {
+      ...window.pendingOrderData,
+      status: "Submitted",
+      paymentStatus: "Student marked as paid",
+      createdAt: serverTimestamp()
+    });
+
+    alert("Payment submitted! Your order has been submitted successfully.");
+
+    window.pendingOrderData = null;
+    cart = [];
+    updateCartCount();
+    renderCart();
+
+    document.getElementById("paymentPage").classList.add("hidden");
+    showMenu();
+
+  } catch (error) {
+    console.error(error);
+    alert("Submission failed: " + error.message);
+  }
+};
+  
 window.loadOrders = async () => {
   const list = document.getElementById('ordersList');
   list.textContent = 'Loading orders...';
@@ -1639,14 +1743,22 @@ window.toggleOtherAddon = function() {
 window.toggleDelivery = function() {
   const collection = document.getElementById("collection").value;
   const roomInput = document.getElementById("roomNumber");
+  const payment = document.getElementById("paymentMethod");
+  const paymentNote = document.getElementById("paymentNote");
 
   if (collection === "Delivery") {
     roomInput.classList.remove("hidden");
+    payment.value = "Cashless";
+    payment.disabled = true;
+    paymentNote.textContent = "Delivery hanya menerima Cashless.";
   } else {
     roomInput.classList.add("hidden");
     roomInput.value = "";
+    payment.disabled = false;
+    paymentNote.textContent = "Pickup: pilih Cash atau Cashless.";
   }
 };
+  
   
 window.addToCart = function(name, price) {
   const existingItem = cart.find(item => item.name === name);
@@ -1681,11 +1793,14 @@ window.updateCartCount = function() {
   renderCart();
 };
 
+
 window.showMenu = function() {
   document.getElementById("cartPage").classList.add("hidden");
   document.getElementById("checkoutPage").classList.add("hidden");
+  document.getElementById("paymentPage").classList.add("hidden");
   document.getElementById("menuPage").classList.remove("hidden");
 };
+  
   window.renderCart = function() {
   const cartItems = document.getElementById("cartItems");
   const cartTotal = document.getElementById("cartTotal");
