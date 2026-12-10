@@ -1829,10 +1829,12 @@ window.importOldMenus = async function() {
 
   try {
     const existing = await getDocs(collection(db, 'menus'));
-    const existingNames = existing.docs.map(d => d.data().name.toLowerCase());
+    const existingNames = existing.docs.map(d =>
+  `${d.data().cafeId}_${d.data().name.toLowerCase()}`
+);
 
     for (const menu of oldMenus) {
-      if (!existingNames.includes(menu.name.toLowerCase())) {
+      if (!existingNames.includes(`${selectedCafe}_${menu.name.toLowerCase()}`)) {
         await addDoc(collection(db, 'menus'), {
   ...menu,
   cafeId: selectedCafe,
