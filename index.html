@@ -1669,7 +1669,12 @@ window.loadAdminMenus = async function() {
   const list = document.getElementById('adminMenuList');
 
   try {
-    const snapshot = await getDocs(collection(db, 'menus'));
+    const q = query(
+  collection(db, 'menus'),
+  where('cafeId', '==', selectedCafe)
+);
+
+const snapshot = await getDocs(q);
 
     list.innerHTML = '';
 
