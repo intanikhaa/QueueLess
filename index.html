@@ -879,7 +879,7 @@ input:focus, select:focus {
 
   <div class="header-actions">
     <button onclick="openCart()">🛒 My Cart</button>
-    <button onclick="loadMyOrders(); document.getElementById('myOrdersList').scrollIntoView({behavior:'smooth'})">📋 My Orders</button>
+    <button onclick="openMyOrders()">📋 My Orders</button>
   </div>
 </header>
 
@@ -1272,18 +1272,22 @@ input:focus, select:focus {
       🛒 My Cart (<span id="cartCount">0</span>)
     </button>
 
-    <div class="card">
-      <h3>📦 My Orders</h3>
-      <button class="full" onclick="loadMyOrders()">
-        Refresh My Orders
+    <div id="myOrdersPage" class="hidden">
+      <button class="secondary full" onclick="document.getElementById('myOrdersPage').classList.add('hidden'); document.getElementById('menuPage').classList.remove('hidden')">
+  ← Back to Menu
       </button>
-      <div id="myOrdersList">
-        <p>Press Refresh My Orders to view your orders.</p>
-      </div>
+  <div class="card">
+    <h3>📦 My Orders</h3>
+
+    <button class="full" onclick="loadMyOrders()">
+      Refresh My Orders
+    </button>
+
+    <div id="myOrdersList">
+      <p>Press Refresh My Orders to view your orders.</p>
     </div>
-
   </div>
-
+    </div>
 
   <!-- CART PAGE -->
   <div id="cartPage" class="hidden">
@@ -2288,6 +2292,14 @@ window.updateCartCount = function() {
   document.getElementById("cartPage").classList.remove("hidden");
 
   renderCart();
+};
+  window.openMyOrders = function() {
+  document.getElementById("menuPage").classList.add("hidden");
+  document.getElementById("cartPage").classList.add("hidden");
+  document.getElementById("checkoutPage").classList.add("hidden");
+  document.getElementById("myOrdersPage").classList.remove("hidden");
+
+  loadMyOrders();
 };
 
 
