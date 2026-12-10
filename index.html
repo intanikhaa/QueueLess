@@ -1602,7 +1602,9 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const ADMIN_UID = "YCSQXb5i7RTjnwGCXAoaX1h5lv62";
+const CAFE_ADMINS = {
+  "YCSQXb5i7RTjnwGCXAoaX1h5lv62": "cafeA"
+};
 
 window.showRegister=()=>{authSection(false);document.getElementById('register').classList.remove('hidden')};
 window.showLogin=()=>{authSection(true);document.getElementById('register').classList.add('hidden')};
