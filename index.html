@@ -1078,7 +1078,8 @@ input:focus, select:focus {
 
 </div>
 
-<!-- MENU MINUMAN -->
+<div class="menu-grid" id="dynamicFoodMenu"></div>
+    <!-- MENU MINUMAN -->
 
 <h3 class="drink-heading">🥤 Beverages</h3>
 
@@ -1183,7 +1184,7 @@ input:focus, select:focus {
       <button onclick="addToCart('Neslo (Big)',2)">Big + Add</button>
     </div>
   </div>
-
+<div id="dynamicDrinkMenu" style="display:contents;"></div>
 </div>
     
     <button class="cart-floating full" onclick="openCart()">
@@ -1398,13 +1399,55 @@ input:focus, select:focus {
     </button>
   </div>
 
+  
   <div class="card">
+    <h3>🍽️ Manage Menu</h3>
+    <p>Add new food and drinks</p>
+
+    <button class="full" onclick="showAddMenu()">
+      + Add New Menu
+    </button>
+
+    <div id="adminMenuList">
+      <p>Menu management</p>
+    </div>
+  </div>
+    
+    <div class="card">
     <h3>All Orders</h3>
     <div id="ordersList">
       <p>Press Refresh Orders to view orders.</p>
     </div>
   </div>
-</section>
+
+<div class="card hidden" id="addMenuForm">
+  <h3>➕ Add New Menu</h3>
+
+  <label>Menu Name</label>
+  <input type="text" id="newMenuName" placeholder="Enter food name">
+
+  <label>Price (RM)</label>
+  <input type="number" id="newMenuPrice" placeholder="Example: 5.00" step="0.01">
+
+  <label>Category</label>
+  <select id="newMenuCategory">
+    <option value="Food">Food</option>
+    <option value="Drinks">Drinks</option>
+  </select>
+
+  <label>Image URL</label>
+  <input type="url" id="newMenuImage" placeholder="Paste image link">
+
+  <button class="full" onclick="addNewMenu()">
+    Save Menu
+  </button>
+
+  <button class="secondary full" onclick="hideAddMenu()">
+    Cancel
+  </button>
+</div>
+    
+  </section>
 </main>
 
 <script type="module">
@@ -1415,6 +1458,7 @@ import {
   addDoc,
   getDocs,
   updateDoc,
+  deleteDoc,
   doc,
   query,
   where,
@@ -1451,6 +1495,194 @@ try{await signInWithEmailAndPassword(auth,document.getElementById('email').value
 catch(e){alert(e.message)}
 };
 window.logout=()=>signOut(auth);
+  
+window.showAddMenu = () => {
+  document.getElementById('addMenuForm').classList.remove('hidden');
+};
+
+window.hideAddMenu = () => {
+  document.getElementById('addMenuForm').classList.add('hidden');
+};
+
+window.addNewMenu = async () => {
+  const name = document.getElementById('newMenuName').value.trim();
+  const price = Number(document.getElementById('newMenuPrice').value);
+  const category = document.getElementById('newMenuCategory').value;
+  const image = document.getElementById('newMenuImage').value.trim();
+
+  if (!name || !document.getElementById('newMenuPrice').value || !Number.isFinite(price) || price <= 0) {
+    alert('Please enter a valid menu name and price.');
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, 'menus'), {
+      name: name,
+      price: price,
+      category: category,
+      image: image,
+      createdAt: serverTimestamp()
+    });
+
+    alert('Menu added successfully!');
+
+    document.getElementById('newMenuName').value = '';
+    document.getElementById('newMenuPrice').value = '';
+    document.getElementById('newMenuImage').value = '';
+
+    hideAddMenu();
+    loadAdminMenus();
+
+  } catch (error) {
+    alert('Failed to add menu: ' + error.message);
+  }
+};
+
+  
+window.loadAdminMenus = async function() {
+  const list = document.getElementById('adminMenuList');
+
+  try {
+    const snapshot = await getDocs(collection(db, 'menus'));
+
+    list.innerHTML = '';
+
+    snapshot.forEach(menuDoc => {
+      const menu = menuDoc.data();
+
+      const item = document.createElement('div');
+      item.className = 'menu-item';
+
+      const name = document.createElement('h4');
+      name.textContent = menu.name;
+
+      const price = document.createElement('p');
+      price.textContent = 'RM' + Number(menu.price).toFixed(2);
+
+      const category = document.createElement('p');
+      category.textContent = menu.category;
+
+      
+      
+      const editButton = document.createElement('button');
+      editButton.textContent = 'Edit Menu';
+
+      editButton.onclick = async () => {
+        const newName = prompt('Enter new menu name:', menu.name);
+        if (newName === null) return;
+
+        const newPrice = prompt('Enter new price:', menu.price);
+        if (newPrice === null) return;
+
+        const newCategory = prompt('Enter category (Food or Drinks):', menu.category);
+        if (newCategory === null) return;
+
+        const newImage = prompt('Enter image URL:', menu.image || '');
+        if (newImage === null) return;
+
+        const priceValue = Number(newPrice);
+
+        if (!newName.trim() || !Number.isFinite(priceValue) || priceValue <= 0 ||
+            !['Food', 'Drinks'].includes(newCategory)) {
+          alert('Please enter valid menu details.');
+          return;
+        }
+
+        try {
+          await updateDoc(doc(db, 'menus', menuDoc.id), {
+            name: newName.trim(),
+            price: priceValue,
+            category: newCategory,
+            image: newImage.trim()
+          });
+
+          alert('Menu updated!');
+          loadAdminMenus();
+          loadStudentMenus();
+
+        } catch (error) {
+          alert('Update failed: ' + error.message);
+        }
+      };
+      
+      const deleteButton = document.createElement('button');
+      deleteButton.textContent = 'Delete Menu';
+      deleteButton.className = 'secondary';
+
+      deleteButton.onclick = async () => {
+        if (!confirm('Delete ' + menu.name + '?')) return;
+
+        try {
+          await deleteDoc(doc(db, 'menus', menuDoc.id));
+          alert('Menu deleted!');
+          loadAdminMenus();
+          loadStudentMenus();
+        } catch (error) {
+          alert('Delete failed: ' + error.message);
+        }
+      };
+
+      item.append(name, price, category, editButton, deleteButton);
+      list.appendChild(item);
+      
+    });
+
+  } catch (error) {
+    console.error(error);
+    list.textContent = 'Unable to load menus.';
+  }
+};
+
+  
+window.loadStudentMenus = async function() {
+  try {
+    const snapshot = await getDocs(collection(db, 'menus'));
+
+    const foodBox = document.getElementById('dynamicFoodMenu');
+    const drinkBox = document.getElementById('dynamicDrinkMenu');
+
+    foodBox.innerHTML = '';
+    drinkBox.innerHTML = '';
+
+    snapshot.forEach(menuDoc => {
+      const menu = menuDoc.data();
+
+      const item = document.createElement('div');
+      item.className = 'menu-item';
+
+      const img = document.createElement('img');
+      img.src = menu.image || 'https://placehold.co/600x400?text=Food+Menu';
+      img.alt = menu.name;
+
+      const info = document.createElement('div');
+      info.className = 'menu-info';
+
+      const title = document.createElement('h3');
+      title.textContent = menu.name;
+
+      const price = document.createElement('p');
+      price.textContent = 'RM' + Number(menu.price).toFixed(2);
+
+      const addButton = document.createElement('button');
+      addButton.textContent = '+ Add';
+      addButton.onclick = () => addToCart(menu.name, Number(menu.price));
+
+      info.append(title, price, addButton);
+      item.append(img, info);
+
+      if (menu.category === 'Food') {
+        foodBox.appendChild(item);
+      } else {
+        drinkBox.appendChild(item);
+      }
+    });
+
+  } catch (error) {
+    console.error('Menu loading error:', error);
+  }
+};
+  
+  
 onAuthStateChanged(auth, user => {
   const isAdmin = user && user.uid === ADMIN_UID;
 
@@ -1462,6 +1694,14 @@ onAuthStateChanged(auth, user => {
 
   document.getElementById('home')
     .classList.toggle('hidden', !user || isAdmin);
+
+  if (user && !isAdmin) {
+  loadStudentMenus();
+}
+
+if (isAdmin) {
+  loadAdminMenus();
+}
 
   document.getElementById('adminDashboard')
     .classList.toggle('hidden', !isAdmin);
