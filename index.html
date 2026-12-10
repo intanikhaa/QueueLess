@@ -1903,7 +1903,8 @@ img.onerror = function() {
 };
   
   onAuthStateChanged(auth, user => {
-  const isAdmin = user && user.uid === ADMIN_UID;
+  const adminCafe = user ? CAFE_ADMINS[user.uid] : null;
+const isAdmin = !!adminCafe;
 
   document.getElementById('auth')
     .classList.toggle('hidden', !!user);
@@ -1917,9 +1918,10 @@ img.onerror = function() {
   document.getElementById('home')
     .classList.add('hidden');
 
-  if (isAdmin) {
-    loadAdminMenus();
-  }
+if (isAdmin) {
+  selectedCafe = adminCafe;
+  loadAdminMenus();
+}
 
   document.getElementById('adminDashboard')
     .classList.toggle('hidden', !isAdmin);
