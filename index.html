@@ -2359,7 +2359,7 @@ window.removeFromCart = function(index) {
 };
   
 window.filterMenu = function(category) {
-  const menuBoxes = {
+  const headings = {
     Rice: 'dynamicRiceMenu',
     Noodles: 'dynamicNoodlesMenu',
     Drinks: 'dynamicDrinkMenu',
@@ -2368,10 +2368,19 @@ window.filterMenu = function(category) {
     Others: 'dynamicOthersMenu'
   };
 
-  const box = document.getElementById(menuBoxes[category]);
-
   if (category === 'All') {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  const box = document.getElementById(headings[category]);
+  const heading = box?.previousElementSibling;
+
+  if (heading) {
+    heading.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
   } else if (box) {
     box.scrollIntoView({
       behavior: 'smooth',
