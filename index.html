@@ -2228,9 +2228,10 @@ window.loadMyOrders = () => {
   list.textContent = 'Loading your orders...';
 
   const q = query(
-    collection(db, 'orders'),
-    where('userId', '==', user.uid)
-  );
+  collection(db, 'orders'),
+  where('userId', '==', user.uid),
+  where('cafeId', '==', selectedCafe)
+);
 
   window.unsubscribeMyOrders = onSnapshot(q, snapshot => {
     list.replaceChildren();
