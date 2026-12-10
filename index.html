@@ -663,16 +663,31 @@ input:focus, select:focus {
   margin-top: 8px;
 }
 
-@media(max-width:360px) {
+
+@media(max-width:600px) {
   .category-grid {
-    gap: 6px;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .category-item {
+    min-width: 0;
+    padding: 6px 1px;
   }
 
   .category-icon {
-    font-size: 25px;
-    padding: 12px 3px;
+    font-size: 19px;
+    padding: 8px 0;
+  }
+
+  .category-item p {
+    font-size: 9px;
+    margin: 4px 0;
+    white-space: nowrap;
   }
 }
+  
   
 /* ===== CUTE 3D FOOD CARDS ===== */
 .menu-item {
@@ -920,27 +935,46 @@ input:focus, select:focus {
 <div class="category-section">
   <h3>🍽️ What are you craving?</h3>
 
-  <div class="category-grid">
-    <div class="category-item">
-      <div class="category-icon">🍚</div>
-      <p>Rice</p>
-    </div>
+  
+<div class="category-grid">
 
-    <div class="category-item">
-      <div class="category-icon">🍜</div>
-      <p>Noodles</p>
-    </div>
-
-    <div class="category-item">
-      <div class="category-icon">🥤</div>
-      <p>Drinks</p>
-    </div>
-
-    <div class="category-item">
-      <div class="category-icon">🍳</div>
-      <p>Others</p>
-    </div>
+  <div class="category-item" onclick="filterMenu('All')">
+    <div class="category-icon">✨</div>
+    <p>All</p>
   </div>
+
+  <div class="category-item" onclick="filterMenu('Rice')">
+    <div class="category-icon">🍚</div>
+    <p>Rice</p>
+  </div>
+
+  <div class="category-item" onclick="filterMenu('Noodles')">
+    <div class="category-icon">🍜</div>
+    <p>Noodles</p>
+  </div>
+
+  <div class="category-item" onclick="filterMenu('Drinks')">
+    <div class="category-icon">🥤</div>
+    <p>Drinks</p>
+  </div>
+
+  <div class="category-item" onclick="filterMenu('Dessert')">
+    <div class="category-icon">🍰</div>
+    <p>Dessert</p>
+  </div>
+
+  <div class="category-item" onclick="filterMenu('Snacks')">
+    <div class="category-icon">🍟</div>
+    <p>Snacks</p>
+  </div>
+
+  <div class="category-item" onclick="filterMenu('Others')">
+    <div class="category-icon">🍳</div>
+    <p>Others</p>
+  </div>
+
+</div>
+  
 </div>
 
 <h3>⭐ Popular Menu</h3>
@@ -1078,7 +1112,9 @@ input:focus, select:focus {
 
 </div>
 
-<div class="menu-grid" id="dynamicFoodMenu"></div>
+<div class="menu-grid" id="dynamicRiceMenu"></div>
+    <h3>🍜 Noodles</h3>
+<div class="menu-grid" id="dynamicNoodlesMenu"></div>
     <!-- MENU MINUMAN -->
 
 <h3 class="drink-heading">🥤 Beverages</h3>
@@ -1191,6 +1227,8 @@ input:focus, select:focus {
 
 <h3>🍟 Snacks</h3>
 <div class="menu-grid" id="dynamicSnacksMenu"></div>
+    <h3>🍳 Others</h3>
+<div class="menu-grid" id="dynamicOthersMenu"></div>
     
     <button class="cart-floating full" onclick="openCart()">
       🛒 My Cart (<span id="cartCount">0</span>)
@@ -1438,12 +1476,16 @@ input:focus, select:focus {
   <input type="number" id="newMenuPrice" placeholder="Example: 5.00" step="0.01">
 
   <label>Category</label>
-  <select id="newMenuCategory">
-    <option value="Food">Food</option>
-<option value="Beverages">Beverages</option>
-<option value="Dessert">Dessert</option>
-<option value="Snacks">Snacks</option>
-  </select>
+  
+<select id="newMenuCategory">
+  <option value="Rice">Rice</option>
+  <option value="Noodles">Noodles</option>
+  <option value="Drinks">Drinks</option>
+  <option value="Dessert">Dessert</option>
+  <option value="Snacks">Snacks</option>
+  <option value="Others">Others</option>
+</select>
+  
 
   <label>Image URL</label>
   <input type="url" id="newMenuImage" placeholder="Paste image link">
@@ -1629,7 +1671,7 @@ img.onerror = function() {
         const priceValue = Number(newPrice);
 
         if (!newName.trim() || !Number.isFinite(priceValue) || priceValue <= 0 ||
-            !['Food', 'Beverages', 'Dessert', 'Snacks'].includes(newCategory)) {
+            !['Rice', 'Noodles', 'Drinks', 'Dessert', 'Snacks', 'Others'].includes(newCategory)) {
           alert('Please enter valid menu details.');
           return;
         }
@@ -1722,16 +1764,19 @@ window.loadStudentMenus = async function() {
   try {
     const snapshot = await getDocs(collection(db, 'menus'));
 
-const foodBox = document.getElementById('dynamicFoodMenu');
+const foodBox = document.getElementById('dynamicRiceMenu');
+const noodlesBox = document.getElementById('dynamicNoodlesMenu');
 const drinkBox = document.getElementById('dynamicDrinkMenu');
 const dessertBox = document.getElementById('dynamicDessertMenu');
 const snacksBox = document.getElementById('dynamicSnacksMenu');
+const othersBox = document.getElementById('dynamicOthersMenu');
     
-    foodBox.innerHTML = '';
+foodBox.innerHTML = '';
+noodlesBox.innerHTML = '';
 drinkBox.innerHTML = '';
 dessertBox.innerHTML = '';
 snacksBox.innerHTML = '';
-
+othersBox.innerHTML = '';
     snapshot.forEach(menuDoc => {
       const menu = menuDoc.data();
 
@@ -1764,14 +1809,18 @@ img.onerror = function() {
       info.append(title, price, addButton);
       item.append(img, info);
 
-      if (menu.category === 'Food') {
+      if (menu.category === 'Rice') {
   foodBox.appendChild(item);
-} else if (menu.category === 'Beverages') {
+} else if (menu.category === 'Noodles') {
+  noodlesBox.appendChild(item);
+} else if (menu.category === 'Drinks') {
   drinkBox.appendChild(item);
 } else if (menu.category === 'Dessert') {
   dessertBox.appendChild(item);
 } else if (menu.category === 'Snacks') {
   snacksBox.appendChild(item);
+} else if (menu.category === 'Others') {
+  othersBox.appendChild(item);
       }
     });
 
