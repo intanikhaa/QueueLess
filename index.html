@@ -2128,6 +2128,7 @@ window.loadOrders = async () => {
     
 snapshot.forEach(orderDoc => {
   const data = orderDoc.data();
+  if (data.cafeId !== selectedCafe) return;
 
   if (data.status === "Completed") return;
   
