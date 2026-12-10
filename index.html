@@ -1186,6 +1186,11 @@ input:focus, select:focus {
   </div>
 <div id="dynamicDrinkMenu" style="display:contents;"></div>
 </div>
+    <h3>🍰 Dessert</h3>
+<div class="menu-grid" id="dynamicDessertMenu"></div>
+
+<h3>🍟 Snacks</h3>
+<div class="menu-grid" id="dynamicSnacksMenu"></div>
     
     <button class="cart-floating full" onclick="openCart()">
       🛒 My Cart (<span id="cartCount">0</span>)
@@ -1435,7 +1440,9 @@ input:focus, select:focus {
   <label>Category</label>
   <select id="newMenuCategory">
     <option value="Food">Food</option>
-    <option value="Drinks">Drinks</option>
+<option value="Beverages">Beverages</option>
+<option value="Dessert">Dessert</option>
+<option value="Snacks">Snacks</option>
   </select>
 
   <label>Image URL</label>
@@ -1610,7 +1617,10 @@ img.onerror = function() {
         const newPrice = prompt('Enter new price:', menu.price);
         if (newPrice === null) return;
 
-        const newCategory = prompt('Enter category (Food or Drinks):', menu.category);
+        const newCategory = prompt(
+  'Enter category (Food, Beverages, Dessert, Snacks):',
+  menu.category
+);
         if (newCategory === null) return;
 
         const newImage = prompt('Enter image URL:', menu.image || '');
@@ -1619,7 +1629,7 @@ img.onerror = function() {
         const priceValue = Number(newPrice);
 
         if (!newName.trim() || !Number.isFinite(priceValue) || priceValue <= 0 ||
-            !['Food', 'Drinks'].includes(newCategory)) {
+            !['Food', 'Beverages', 'Dessert', 'Snacks'].includes(newCategory)) {
           alert('Please enter valid menu details.');
           return;
         }
@@ -1712,11 +1722,15 @@ window.loadStudentMenus = async function() {
   try {
     const snapshot = await getDocs(collection(db, 'menus'));
 
-    const foodBox = document.getElementById('dynamicFoodMenu');
-    const drinkBox = document.getElementById('dynamicDrinkMenu');
-
+const foodBox = document.getElementById('dynamicFoodMenu');
+const drinkBox = document.getElementById('dynamicDrinkMenu');
+const dessertBox = document.getElementById('dynamicDessertMenu');
+const snacksBox = document.getElementById('dynamicSnacksMenu');
+    
     foodBox.innerHTML = '';
-    drinkBox.innerHTML = '';
+drinkBox.innerHTML = '';
+dessertBox.innerHTML = '';
+snacksBox.innerHTML = '';
 
     snapshot.forEach(menuDoc => {
       const menu = menuDoc.data();
@@ -1751,9 +1765,13 @@ img.onerror = function() {
       item.append(img, info);
 
       if (menu.category === 'Food') {
-        foodBox.appendChild(item);
-      } else {
-        drinkBox.appendChild(item);
+  foodBox.appendChild(item);
+} else if (menu.category === 'Beverages') {
+  drinkBox.appendChild(item);
+} else if (menu.category === 'Dessert') {
+  dessertBox.appendChild(item);
+} else if (menu.category === 'Snacks') {
+  snacksBox.appendChild(item);
       }
     });
 
