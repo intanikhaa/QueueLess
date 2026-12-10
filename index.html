@@ -2357,6 +2357,27 @@ window.removeFromCart = function(index) {
   document.getElementById("checkoutSummary").innerHTML = summary;
 };
   
+window.filterMenu = function(category) {
+  const menuBoxes = {
+    Rice: 'dynamicRiceMenu',
+    Noodles: 'dynamicNoodlesMenu',
+    Drinks: 'dynamicDrinkMenu',
+    Dessert: 'dynamicDessertMenu',
+    Snacks: 'dynamicSnacksMenu',
+    Others: 'dynamicOthersMenu'
+  };
+
+  const box = document.getElementById(menuBoxes[category]);
+
+  if (category === 'All') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else if (box) {
+    box.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }
+};
 </script>
 </body>
 </html>
