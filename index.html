@@ -1651,9 +1651,15 @@ window.loadStudentMenus = async function() {
       item.className = 'menu-item';
 
       const img = document.createElement('img');
-      img.src = menu.image || 'https://placehold.co/600x400?text=Food+Menu';
-      img.alt = menu.name;
+img.src = menu.image && menu.image.trim() !== ''
+  ? menu.image.trim()
+  : 'https://placehold.co/600x400?text=Food+Menu';
 
+img.alt = menu.name;
+
+img.onerror = function() {
+  this.src = 'https://placehold.co/600x400?text=Image+Not+Available';
+};
       const info = document.createElement('div');
       info.className = 'menu-info';
 
