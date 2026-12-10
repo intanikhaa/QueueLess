@@ -1676,6 +1676,8 @@ window.loadAdminMenus = async function() {
     snapshot.forEach(menuDoc => {
       const menu = menuDoc.data();
 
+      if (menu.cafeId !== selectedCafe) return;
+
       const item = document.createElement('div');
       item.style.display = 'inline-flex';
 item.style.flexDirection = 'column';
