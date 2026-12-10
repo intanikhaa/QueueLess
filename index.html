@@ -1561,25 +1561,35 @@ item.style.margin = '1%';
 item.style.verticalAlign = 'top';
 item.style.boxSizing = 'border-box';
 item.style.padding = '5px';
+      item.style.gap = '2px';
+item.style.minHeight = '0';
+item.style.height = 'auto';
+item.style.justifyContent = 'flex-start';
 item.style.borderRadius = '12px';
 item.style.background = '#f4f7f4';
       item.className = 'menu-item';
 
       const name = document.createElement('h4');
       name.textContent = menu.name;
+      name.style.marginTop = '2px';
+name.style.marginBottom = '0px';
 
       const price = document.createElement('p');
       price.textContent = 'RM' + Number(menu.price).toFixed(2);
+      price.style.marginTop = '0px';
+price.style.marginBottom = '0px';
 
       const category = document.createElement('p');
       category.textContent = menu.category;
+      category.style.marginTop = '0px';
+category.style.marginBottom = '2px';
 
       const img = document.createElement('img');
 img.src = menu.image || 'https://placehold.co/600x400?text=Food+Menu';
 img.alt = menu.name;
 img.style.width = '100%';
 img.style.maxWidth = '100%';
-img.style.height = '30px';
+img.style.height = '85px';
 img.style.objectFit = 'cover';
 img.style.borderRadius = '10px';
 img.onerror = function() {
