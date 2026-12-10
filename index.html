@@ -2374,7 +2374,9 @@ window.filterMenu = function(category) {
   }
 
   const box = document.getElementById(headings[category]);
-  const heading = box?.previousElementSibling;
+  const heading = category === 'Drinks'
+  ? document.querySelector('.drink-heading')
+  : box?.previousElementSibling;
 
   if (heading) {
     heading.scrollIntoView({
