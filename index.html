@@ -932,6 +932,34 @@ input:focus, select:focus {
 </section>
 
 
+<section id="cafeSelection" class="hidden">
+  <div class="card">
+    <h2>🌿 Choose Your Cafe</h2>
+    <p>Select a cafe to start ordering.</p>
+
+    <div onclick="chooseCafe('cafeA')" style="margin:15px 0;cursor:pointer">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800"
+        style="width:100%;height:160px;object-fit:cover;border-radius:15px">
+      <h3>☕ Cafe A</h3>
+      <button class="full">Enter Cafe A →</button>
+    </div>
+
+    <div onclick="chooseCafe('cafeB')" style="margin:15px 0;cursor:pointer">
+      <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=800"
+        style="width:100%;height:160px;object-fit:cover;border-radius:15px">
+      <h3>☕ Cafe B</h3>
+      <button class="full">Enter Cafe B →</button>
+    </div>
+
+    <div onclick="chooseCafe('cafeC')" style="margin:15px 0;cursor:pointer">
+      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800"
+        style="width:100%;height:160px;object-fit:cover;border-radius:15px">
+      <h3>☕ Cafe C</h3>
+      <button class="full">Enter Cafe C →</button>
+    </div>
+  </div>
+</section>
+  
 
 <section id="home" class="hidden">
 
@@ -1872,8 +1900,7 @@ img.onerror = function() {
   }
 };
   
-  
-onAuthStateChanged(auth, user => {
+  onAuthStateChanged(auth, user => {
   const isAdmin = user && user.uid === ADMIN_UID;
 
   document.getElementById('auth')
@@ -1882,20 +1909,20 @@ onAuthStateChanged(auth, user => {
   document.getElementById('register')
     .classList.add('hidden');
 
-  document.getElementById('home')
+  document.getElementById('cafeSelection')
     .classList.toggle('hidden', !user || isAdmin);
 
-  if (user && !isAdmin) {
-  loadStudentMenus();
-}
+  document.getElementById('home')
+    .classList.add('hidden');
 
-if (isAdmin) {
-  loadAdminMenus();
-}
+  if (isAdmin) {
+    loadAdminMenus();
+  }
 
   document.getElementById('adminDashboard')
     .classList.toggle('hidden', !isAdmin);
 });
+
 let selected=null;
   let cart = [];
 window.order=(name,price)=>{
@@ -2303,8 +2330,18 @@ window.updateCartCount = function() {
   loadMyOrders();
 };
 
+let selectedCafe = "";
 
-window.showMenu = function() {
+window.chooseCafe = function(cafe) {
+  selectedCafe = cafe;
+
+  document.getElementById("cafeSelection").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+
+  loadStudentMenus();
+};
+
+  window.showMenu = function() {
   document.getElementById("cartPage").classList.add("hidden");
   document.getElementById("checkoutPage").classList.add("hidden");
   document.getElementById("paymentPage").classList.add("hidden");
