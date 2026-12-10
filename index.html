@@ -841,13 +841,46 @@ input:focus, select:focus {
 .hidden {
   display: none !important;
 }
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 16px;
+}
+
+.header-brand p {
+  margin: 5px 0 0;
+  font-size: 12px;
+}
+
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.header-actions button {
+  padding: 7px 9px;
+  font-size: 11px;
+  white-space: nowrap;
+}
 </style>
 </head>
 <body>
 
-<header>
-<div class="logo">🌿 QueueLess</div>
-<p>Order smart. Skip the queue.</p>
+<header class="main-header">
+  <div class="header-brand">
+    <div class="logo">🌿 QueueLess</div>
+    <p>Order smart. Skip the queue.</p>
+  </div>
+
+  <div class="header-actions">
+    <button onclick="openCart()">🛒 My Cart</button>
+    <button onclick="loadMyOrders(); document.getElementById('myOrdersList').scrollIntoView({behavior:'smooth'})">📋 My Orders</button>
+  </div>
 </header>
 
 <main>
