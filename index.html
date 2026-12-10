@@ -1829,9 +1829,10 @@ window.importOldMenus = async function() {
     for (const menu of oldMenus) {
       if (!existingNames.includes(menu.name.toLowerCase())) {
         await addDoc(collection(db, 'menus'), {
-          ...menu,
-          createdAt: serverTimestamp()
-        });
+  ...menu,
+  cafeId: selectedCafe,
+  createdAt: serverTimestamp()
+});
       }
     }
 
