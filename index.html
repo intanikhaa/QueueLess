@@ -1271,6 +1271,7 @@ input:focus, select:focus {
     <button class="cart-floating full" onclick="openCart()">
       🛒 My Cart (<span id="cartCount">0</span>)
     </button>
+  </div>
 
     <div id="myOrdersPage" class="hidden">
       <button class="secondary full" onclick="document.getElementById('myOrdersPage').classList.add('hidden'); document.getElementById('menuPage').classList.remove('hidden')">
@@ -2307,6 +2308,7 @@ window.showMenu = function() {
   document.getElementById("cartPage").classList.add("hidden");
   document.getElementById("checkoutPage").classList.add("hidden");
   document.getElementById("paymentPage").classList.add("hidden");
+  document.getElementById("myOrdersPage").classList.add("hidden");
   document.getElementById("menuPage").classList.remove("hidden");
 };
   
