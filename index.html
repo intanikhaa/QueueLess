@@ -2076,7 +2076,7 @@ const submittedOrder = window.pendingOrderData;
 
 const orderRef = await addDoc(collection(db, "orders"), {
   ...submittedOrder,
-  status: "Submitted",
+  status: "Pending",
   paymentStatus: "Cash on pickup",
   createdAt: serverTimestamp()
 });
@@ -2106,7 +2106,7 @@ const submittedOrder = window.pendingOrderData;
 
 const orderRef = await addDoc(collection(db, "orders"), {
   ...submittedOrder,
-  status: "Submitted",
+  status: "Pending",
   paymentStatus: "Student marked as paid",
   createdAt: serverTimestamp()
 });
@@ -2178,12 +2178,6 @@ details.textContent =
   `Collection: ${data.collectionType || "Pickup"}\n` +
   `Room Number: ${data.roomNumber || "-"}\n` +
   `Status: ${data.status || "Pending"}`;
-  
-      
-        'Food: ' + (data.foodName || '-') +
-        ' | Price: RM' + (data.price || '-') +
-        ' | Pickup: ' + (data.pickupTime || '-') +
-        ' | Status: ' + (data.status || 'Pending');
 
       const status = document.createElement('select');
 
