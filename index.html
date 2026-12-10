@@ -2116,7 +2116,12 @@ window.loadOrders = async () => {
   list.textContent = 'Loading orders...';
 
   try {
-    const snapshot = await getDocs(collection(db, 'orders'));
+    const q = query(
+  collection(db, 'orders'),
+  where('cafeId', '==', selectedCafe)
+);
+
+const snapshot = await getDocs(q);
 
     list.replaceChildren();
 
