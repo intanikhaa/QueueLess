@@ -1619,7 +1619,12 @@ window.login=async()=>{
 try{await signInWithEmailAndPassword(auth,document.getElementById('email').value,document.getElementById('password').value)}
 catch(e){alert(e.message)}
 };
-window.logout=()=>signOut(auth);
+window.logout = async () => {
+  selectedCafe = "";
+  cart = [];
+  updateCartCount();
+  await signOut(auth);
+};
   
 window.showAddMenu = () => {
   document.getElementById('addMenuForm').classList.remove('hidden');
