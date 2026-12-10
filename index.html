@@ -1407,6 +1407,9 @@ input:focus, select:focus {
     <button class="full" onclick="showAddMenu()">
       + Add New Menu
     </button>
+    <button class="secondary full" onclick="importOldMenus()">
+  Import Old Menus
+    </button>
 
     <div id="adminMenuList">
       <p>Menu management</p>
@@ -1562,7 +1565,18 @@ window.loadAdminMenus = async function() {
       const category = document.createElement('p');
       category.textContent = menu.category;
 
-      
+      const img = document.createElement('img');
+img.src = menu.image || 'https://placehold.co/600x400?text=Food+Menu';
+img.alt = menu.name;
+img.style.width = '100%';
+img.style.maxWidth = '250px';
+img.style.height = '150px';
+img.style.objectFit = 'cover';
+img.style.borderRadius = '12px';
+
+img.onerror = function() {
+  this.src = 'https://placehold.co/600x400?text=Image+Not+Available';
+};
       
       const editButton = document.createElement('button');
       editButton.textContent = 'Edit Menu';
@@ -1622,7 +1636,7 @@ window.loadAdminMenus = async function() {
         }
       };
 
-      item.append(name, price, category, editButton, deleteButton);
+      item.append(img, name, price, category, editButton, deleteButton);
       list.appendChild(item);
       
     });
@@ -1633,6 +1647,44 @@ window.loadAdminMenus = async function() {
   }
 };
 
+window.importOldMenus = async function() {
+  const oldMenus = [
+    { name: "Chicken Rice", price: 7, category: "Food", image: "https://images.unsplash.com/photo-1668839746796-c5bca3982957?auto=format&fit=crop&w=600" },
+    { name: "Fried Noodles", price: 5, category: "Food", image: "https://www.thenanayskitchen.com/cdn/shop/files/meegoreng_e63f1a39-3d51-4cd6-950a-5926158a1ea4.png?v=1767701497" },
+    { name: "Nasi Bujang", price: 4, category: "Food", image: "https://images.deliveryhero.io/image/fd-my/Products/1558334445.jpg?width=%25s" },
+    { name: "Nasi Goreng Biasa", price: 5, category: "Food", image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600" },
+    { name: "Nasi Goreng Pattaya", price: 5, category: "Food", image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600" },
+    { name: "Nasi Goreng Paprik", price: 5, category: "Food", image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600" },
+    { name: "Nasi Goreng USA", price: 6, category: "Food", image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=600" },
+    { name: "Nasi Goreng Ikan Masin", price: 5, category: "Food", image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600" },
+    { name: "Nasi Goreng Kampung", price: 5, category: "Food", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Nasi_goreng_kampung.jpg?width=600" },
+    { name: "Char Kuey Tiaw", price: 5, category: "Food", image: "https://commons.wikimedia.org/wiki/Special:FilePath/Malaysian_Char_Kuey_Teow.jpg?width=600" },
+    { name: "Mee Hailam", price: 6, category: "Food", image: "https://media.myresipi.com/2024/05/mee-hailam-2.jpg" },
+    { name: "Mee Bandung", price: 6, category: "Food", image: "https://cdn.resepichenom.com/images/recipes/e7e42958-e3e7-4bab-8e71-d3887fbf1d7d-74dcf281-dbed-44ca-b324-1df6b936d04d-enhanced-1770425014475-q3xy-1024.webp" },
+    { name: "Kuey Tiaw Kungfu", price: 5, category: "Food", image: "https://resepichenom.com/_next/image?q=75&url=https%3A%2F%2Fcdn.resepichenom.com%2Fimages%2Frecipes%2FKuey_Teow_Kungfu_IG.webp&w=3840" },
+    { name: "Maggie Celup", price: 5, category: "Food", image: "https://1.bp.blogspot.com/-tkUSvbfpvh0/VfS-AdXv_VI/AAAAAAABUMw/UGzIgmBzLJk/s1600/20150912_222430.jpg" }
+  ];
+
+  try {
+    const existing = await getDocs(collection(db, 'menus'));
+    const existingNames = existing.docs.map(d => d.data().name.toLowerCase());
+
+    for (const menu of oldMenus) {
+      if (!existingNames.includes(menu.name.toLowerCase())) {
+        await addDoc(collection(db, 'menus'), {
+          ...menu,
+          createdAt: serverTimestamp()
+        });
+      }
+    }
+
+    alert('Old menus imported!');
+    loadAdminMenus();
+    loadStudentMenus();
+  } catch (error) {
+    alert('Import failed: ' + error.message);
+  }
+};
   
 window.loadStudentMenus = async function() {
   try {
