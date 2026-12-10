@@ -1642,6 +1642,7 @@ window.addNewMenu = async () => {
 
   try {
     await addDoc(collection(db, 'menus'), {
+      cafeId: selectedCafe,
       name: name,
       price: price,
       category: category,
