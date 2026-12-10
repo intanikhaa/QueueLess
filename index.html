@@ -2364,6 +2364,8 @@ let selectedCafe = "";
 
 window.chooseCafe = function(cafe) {
   selectedCafe = cafe;
+  cart = [];
+updateCartCount();
 
   document.getElementById("cafeSelection").classList.add("hidden");
   document.getElementById("home").classList.remove("hidden");
