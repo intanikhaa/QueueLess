@@ -1554,6 +1554,15 @@ window.loadAdminMenus = async function() {
       const menu = menuDoc.data();
 
       const item = document.createElement('div');
+      item.style.display = 'inline-flex';
+item.style.flexDirection = 'column';
+item.style.width = '30%';
+item.style.margin = '1%';
+item.style.verticalAlign = 'top';
+item.style.boxSizing = 'border-box';
+item.style.padding = '8px';
+item.style.borderRadius = '12px';
+item.style.background = '#f4f7f4';
       item.className = 'menu-item';
 
       const name = document.createElement('h4');
@@ -1569,11 +1578,10 @@ window.loadAdminMenus = async function() {
 img.src = menu.image || 'https://placehold.co/600x400?text=Food+Menu';
 img.alt = menu.name;
 img.style.width = '100%';
-img.style.maxWidth = '250px';
-img.style.height = '150px';
+img.style.maxWidth = '100%';
+img.style.height = '85px';
 img.style.objectFit = 'cover';
-img.style.borderRadius = '12px';
-
+img.style.borderRadius = '10px';
 img.onerror = function() {
   this.src = 'https://placehold.co/600x400?text=Image+Not+Available';
 };
