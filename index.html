@@ -2034,6 +2034,9 @@ img.onerror = function() {
 
   document.getElementById('adminDashboard')
     .classList.toggle('hidden', !isAdmin && !isOwner);
+    
+    document.getElementById('ownerDashboard')
+    .classList.toggle('hidden', !isOwner);
 });
 
 let selected=null;
