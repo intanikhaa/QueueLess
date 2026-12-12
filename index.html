@@ -1677,7 +1677,7 @@ alert('Account created!');
     return;
   }
 
-  alert('Admin registration requires owner approval.');
+  alert('Admin registration is not activated yet. Please wait for owner approval.');
 };
 window.login=async()=>{
 try{await signInWithEmailAndPassword(auth,document.getElementById('email').value,document.getElementById('password').value)}
