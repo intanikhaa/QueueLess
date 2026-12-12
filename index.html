@@ -1642,13 +1642,41 @@ const CAFE_ADMINS = {
 };
 
 window.showRegister=()=>{authSection(false);document.getElementById('register').classList.remove('hidden')};
-window.showLogin=()=>{authSection(true);document.getElementById('register').classList.add('hidden')};
+window.showLogin=()=>{
+  authSection(true);
+  document.getElementById('register').classList.add('hidden');
+  document.getElementById('adminRegister').classList.add('hidden');
+};
+
+window.showAdminRegister=()=>{
+  authSection(false);
+  document.getElementById('register').classList.add('hidden');
+  document.getElementById('adminRegister').classList.remove('hidden');
+};
 function authSection(show){document.getElementById('auth').classList.toggle('hidden',!show)}
 window.register=async()=>{
 try{
 await createUserWithEmailAndPassword(auth,document.getElementById('regEmail').value,document.getElementById('regPassword').value);
 alert('Account created!');
 }catch(e){alert(e.message)}
+};
+  window.registerAdmin = async () => {
+  const name = document.getElementById('adminName').value.trim();
+  const email = document.getElementById('adminEmail').value.trim();
+  const password = document.getElementById('adminPassword').value;
+  const cafe = document.getElementById('adminCafe').value;
+
+  if (!name || !email || !password || !cafe) {
+    alert('Please complete all fields!');
+    return;
+  }
+
+  if (password.length < 6) {
+    alert('Password must be at least 6 characters!');
+    return;
+  }
+
+  alert('Admin registration requires owner approval.');
 };
 window.login=async()=>{
 try{await signInWithEmailAndPassword(auth,document.getElementById('email').value,document.getElementById('password').value)}
