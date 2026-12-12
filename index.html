@@ -1604,6 +1604,28 @@ input:focus, select:focus {
   </button>
 </div>
     
+  <div class="card hidden" id="ownerDashboard">
+  <h2>👑 QueueLess Owner Dashboard</h2>
+  <p>Manage all cafeterias and admin applications.</p>
+
+  <h3>☕ Cafe Management</h3>
+  <button class="full" onclick="selectedCafe='cafeA'; loadAdminMenus();">
+    Manage Cafe A
+  </button>
+
+  <button class="full" onclick="selectedCafe='cafeB'; loadAdminMenus();">
+    Manage Cafe B
+  </button>
+
+  <button class="full" onclick="selectedCafe='cafeC'; loadAdminMenus();">
+    Manage Cafe C
+  </button>
+
+  <h3>📋 Admin Applications</h3>
+  <div id="adminApplications">
+    <p>No applications loaded yet.</p>
+  </div>
+  </div>
   </section>
 </main>
 
