@@ -924,12 +924,46 @@ input:focus, select:focus {
 <section id="register" class="hidden">
 <div class="card">
 <h2>Create Account</h2>
+  <p>Are you a cafe owner?</p>
+<button class="secondary full" onclick="showAdminRegister()">
+  Register as Admin
+</button>
 <input id="regEmail" type="email" placeholder="Email address">
 <input id="regPassword" type="password" placeholder="Password (at least 6 characters)">
 <button class="full" onclick="register()">Create Account</button>
 <p><a href="#" onclick="showLogin()">Back to Login</a></p>
 </div>
 </section>
+  <section id="adminRegister" class="hidden">
+  <div class="card">
+    <h2>🌿 Admin Registration</h2>
+    <p>Register your cafeteria account</p>
+
+    <input id="adminName" type="text"
+      placeholder="Admin Name">
+
+    <input id="adminEmail" type="email"
+      placeholder="Email Address">
+
+    <input id="adminPassword" type="password"
+      placeholder="Password (at least 6 characters)">
+
+    <select id="adminCafe">
+      <option value="">Select Cafe</option>
+      <option value="Cafe A">Cafe A</option>
+      <option value="Cafe B">Cafe B</option>
+      <option value="Cafe C">Cafe C</option>
+    </select>
+
+    <button class="full" onclick="registerAdmin()">
+      Register as Admin
+    </button>
+
+    <p>
+      <a href="#" onclick="showLogin()">Back to Login</a>
+    </p>
+  </div>
+  </section>
 
 
 <section id="cafeSelection" class="hidden">
