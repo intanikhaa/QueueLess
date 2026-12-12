@@ -1984,10 +1984,11 @@ img.onerror = function() {
     console.error('Menu loading error:', error);
   }
 };
-  
+
   onAuthStateChanged(auth, user => {
+  const isOwner = user && user.uid === OWNER_UID;
   const adminCafe = user ? CAFE_ADMINS[user.uid] : null;
-const isAdmin = !!adminCafe;
+  const isAdmin = !!adminCafe;
 
   document.getElementById('auth')
     .classList.toggle('hidden', !!user);
@@ -2001,13 +2002,16 @@ const isAdmin = !!adminCafe;
   document.getElementById('home')
     .classList.add('hidden');
 
-if (isAdmin) {
-  selectedCafe = adminCafe;
-  loadAdminMenus();
-}
+  if (isOwner) {
+    selectedCafe = "cafeA";
+    loadAdminMenus();
+  } else if (isAdmin) {
+    selectedCafe = adminCafe;
+    loadAdminMenus();
+  }
 
   document.getElementById('adminDashboard')
-    .classList.toggle('hidden', !isAdmin);
+    .classList.toggle('hidden', !isAdmin && !isOwner);
 });
 
 let selected=null;
